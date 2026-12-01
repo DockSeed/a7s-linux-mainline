@@ -26,10 +26,10 @@ Assisted-by: LLM
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index c30eacb660f7..d24fc97ea5b1 100644
+index 437fdadb5950..507e1f28307c 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1515,7 +1515,12 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
+@@ -1516,7 +1516,12 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
  	if (ret)
  		return ret;
  

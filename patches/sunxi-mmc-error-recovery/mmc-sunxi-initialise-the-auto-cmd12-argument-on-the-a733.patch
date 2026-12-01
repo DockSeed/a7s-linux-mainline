@@ -28,7 +28,7 @@ Assisted-by: LLM
  1 file changed, 7 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 9a2850710152..731f5d3ad275 100644
+index 9ae2f8c7b51a..62d50fb58677 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -316,6 +316,9 @@ struct sunxi_mmc_cfg {

@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Norman Herms <dockseed@proton.me>
+Date: Tue, 13 Oct 2026 13:15:33 +0200
+Subject: [PATCH] arm64: defconfig: Enable the pstore console record
+
+The Radxa Cubie A7S device tree reserves a ramoops region. Without
+CONFIG_PSTORE_CONSOLE the region keeps only panic and oops dumps, not
+the console output of the boot before a warm reset, which is what
+shows a hang or an unexpected reboot. CONFIG_PSTORE_RAM is already set
+as a module.
+
+Tested on Radxa Cubie A7S: the console record of the boot before a warm
+reset is read back.
+
+Assisted-by: LLM
+---
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 9ae084ec02d8..8d509d889ed3 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1942,6 +1942,7 @@ CONFIG_CONFIGFS_FS=y
+ CONFIG_EFIVAR_FS=y
+ CONFIG_UBIFS_FS=m
+ CONFIG_SQUASHFS=y
++CONFIG_PSTORE_CONSOLE=y
+ CONFIG_PSTORE_RAM=m
+ CONFIG_NFS_FS=y
+ CONFIG_NFS_V4=y

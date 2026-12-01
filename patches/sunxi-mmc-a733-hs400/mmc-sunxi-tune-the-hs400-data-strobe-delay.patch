@@ -21,7 +21,7 @@ Assisted-by: LLM
  1 file changed, 51 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index ee320d9d942e..8fe2f4934542 100644
+index 27166e10b999..267b56e5b0eb 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -1240,6 +1240,56 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)

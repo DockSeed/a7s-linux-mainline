@@ -25,7 +25,7 @@ Assisted-by: LLM
  1 file changed, 1 insertion(+)
 
 diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 9ae084ec02d8..db1990a64112 100644
+index cb9c4059b1f1..3b8f48374d15 100644
 --- a/arch/arm64/configs/defconfig
 +++ b/arch/arm64/configs/defconfig
 @@ -89,6 +89,7 @@ CONFIG_NUMA=y

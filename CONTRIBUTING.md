@@ -8,13 +8,26 @@ Patches follow the kernel's
 [submitting-patches](https://docs.kernel.org/process/submitting-patches.html)
 rules and its guidance on
 [AI assistance](https://docs.kernel.org/process/coding-assistants.html),
-with two deliberate differences:
+with one deliberate difference:
 
 - **No `Signed-off-by` on our patches.** The DCO needs a human who can
   vouch for the code, and nobody can for AI-written code. So the patches
   are not upstreamable as they are.
-- **`Assisted-by: LLM [tool...]`** once per patch. List analysis tools
-  only when used (coccinelle, sparse), not git, gcc or editors.
+
+## AI disclosure
+
+Mainline removed the `Assisted-by` tag on 2026-10-13 (commit
+1e035297ffdadf2184c3c773b8c098e372324aaf). We do the same: new patches
+carry no `Assisted-by`. Older patches still carry `Assisted-by: LLM
+[tool...]` and are left as they are; `scripts/patch-check.py` accepts it on
+our patches but no longer requires it, and reports their count in one notice.
+
+The use of AI is disclosed in the [README](README.md) and in the text of
+the pull request. A patch sent upstream says which tool was used for what
+in the cover letter or below the `---` line, as
+[generated-content](https://docs.kernel.org/process/generated-content.html)
+asks. An AI is never named in `Signed-off-by`, `Co-developed-by`,
+`Reviewed-by`, `Tested-by` or `Co-Authored-By`.
 
 ## Our patches
 
@@ -29,8 +42,6 @@ Subject: [PATCH] <subsystem>: <what it does, imperative>
 <What it leaves out, if anything.>
 
 Tested on Radxa Cubie A7S: <what was run and what was seen>.
-
-Assisted-by: LLM
 ```
 
 - No `Tested-by` or `Reviewed-by`: both name a person. The test goes into
@@ -46,13 +57,12 @@ Assisted-by: LLM
 
 Kept as posted, or as the maintainer applied it. Tags given on the list
 may be added, as `b4` does; nothing else changes. If we had to adapt one,
-a note goes before the tags. If the assistant made the change,
-`Assisted-by: LLM` goes after them:
+a note goes before the tags; no `Assisted-by` is added (older patches
+carry one after the tags, and stay so):
 
 ```
 [ adapted to <kernel version>: <what changed and why> ]
 Signed-off-by: <original author>
-Assisted-by: LLM
 ```
 
 ## Series

@@ -33,7 +33,7 @@ Assisted-by: LLM
  3 files changed, 24 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
-index f36e4b171fa7..707ef0f1a11e 100644
+index 8f8454d59604..ea1dfc3a3131 100644
 --- a/drivers/gpio/gpiolib-of.c
 +++ b/drivers/gpio/gpiolib-of.c
 @@ -721,9 +721,9 @@ struct gpio_desc *of_find_gpio(struct device_node *np, const char *con_id,
@@ -47,7 +47,7 @@ index f36e4b171fa7..707ef0f1a11e 100644
 +					   struct fwnode_reference_args *gpiospec,
 +					   unsigned long *lflags)
  {
- 	enum of_gpio_flags xlate_flags;
+ 	enum of_gpio_flags xlate_flags = 0;
  	struct of_phandle_args args;
 @@ -737,11 +737,11 @@ int of_gpiochip_get_lflags(struct gpio_chip *chip,
  
@@ -64,7 +64,7 @@ index f36e4b171fa7..707ef0f1a11e 100644
  
  #ifdef CONFIG_OF_DYNAMIC
 diff --git a/drivers/gpio/gpiolib-of.h b/drivers/gpio/gpiolib-of.h
-index 218cfe5bc4ac..a5f651ef3266 100644
+index 9ca540d93f93..347b82f9e3ff 100644
 --- a/drivers/gpio/gpiolib-of.h
 +++ b/drivers/gpio/gpiolib-of.h
 @@ -25,9 +25,9 @@ int of_gpiochip_add(struct gpio_chip *gc);
@@ -82,7 +82,7 @@ index 218cfe5bc4ac..a5f651ef3266 100644
  					     const char *con_id,
 @@ -48,11 +48,12 @@ static inline int of_gpio_count(const struct fwnode_handle *fwnode,
  {
- 	return 0;
+ 	return -ENOENT;
  }
 -static inline int of_gpiochip_get_lflags(struct gpio_chip *chip,
 -					 struct fwnode_reference_args *gpiospec,
@@ -98,10 +98,10 @@ index 218cfe5bc4ac..a5f651ef3266 100644
  #endif /* CONFIG_OF_GPIO */
  
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 90731a547ed6..e2b0fc419c62 100644
+index a16a787c58cb..fdfbcdef3d55 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -1026,9 +1026,13 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode)
+@@ -1033,9 +1033,13 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode)
  			for (unsigned int j = 0; j < cells; j++)
  				gpiospec.args[j] = gpios[i * cells + j];
  
@@ -118,9 +118,9 @@ index 90731a547ed6..e2b0fc419c62 100644
  
  			/*
  			 * If no line-name property is present, fall back to the OF
-@@ -1043,11 +1047,11 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode)
+@@ -1051,11 +1055,11 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode)
  			 */
- 			if (gpios[i * cells + 1])
+ 			if (cells > 1 && gpios[i * cells + 1])
  				lflags |= GPIO_ACTIVE_LOW;
 -		}
  

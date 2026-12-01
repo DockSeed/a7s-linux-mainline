@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Norman Herms <dockseed@proton.me>
+Date: Thu, 15 Oct 2026 08:20:00 +0200
+Subject: [PATCH] arm64: defconfig: Register all 8250 ports at runtime
+
+The defconfig sizes the 8250 port table for eight ports
+(CONFIG_SERIAL_8250_NR_UARTS=8), but CONFIG_SERIAL_8250_RUNTIME_UARTS
+keeps its default of 4, so only lines 0-3 are registered. A port whose
+serial alias is 4 or higher then does not get its line:
+serial8250_find_match_or_unused() falls back to the first free line, and
+the tty name depends on the probe order.
+
+Seen on the Radxa Cubie A7S: with UART3, UART4 and S_UART0 enabled by
+overlays, UART4 (alias serial4) comes up as ttyS2 and there is no ttyS4.
+
+Register as many lines as the table holds.
+
+Tested on Radxa Cubie A7S: UART4 with alias serial4 comes up as ttyS4.
+
+Assisted-by: LLM
+---
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 8d509d889ed3..cb9c4059b1f1 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -561,6 +561,7 @@ CONFIG_LEGACY_PTY_COUNT=16
+ CONFIG_SERIAL_8250=y
+ CONFIG_SERIAL_8250_CONSOLE=y
+ CONFIG_SERIAL_8250_NR_UARTS=8
++CONFIG_SERIAL_8250_RUNTIME_UARTS=8
+ CONFIG_SERIAL_8250_EXTENDED=y
+ CONFIG_SERIAL_8250_SHARE_IRQ=y
+ CONFIG_SERIAL_8250_BCM2835AUX=y

@@ -13,15 +13,41 @@ version of the mainline kernel the recipe builds, as `uname -r` begins
 new kernel version. Pushing such a tag builds it; the text of the draft
 release is the section below with the same name.
 
-## [Unreleased]
+## [7.3.7-R1] - 2026-12-01
+
+Release: the recipe of 7.3.6-R1 on Linux 7.3.7, with the pstore console record
+and all eight 8250 lines registered at runtime.
 
 ### Changed
 
+- The kernel is Linux 7.3.7 instead of 7.3.6. 7.3.7 carries
+  e35e360bd668 ("mmc: sunxi: fix clock and runtime PM leaks on probe
+  failure"), the same change as our `mmc-sunxi-unwind-the-probe-error-paths`
+  except for a label name (`error_disable_rpm`) and the wrapping of one
+  call, so that patch is dropped. No other patch of the series is part of
+  7.3.7. 26 patches are exported again because 7.3.7 changes their
+  context (sunxi-mmc, dwc3, stmmac, btusb, gpiolib); their changes are the
+  same. `gpiolib-hog` now has `cells > 1 &&` from 7.3.7 in its context.
+  `savedefconfig` gives the same `a7s_defconfig`.
 - etnaviv: remove() now resumes the core, turns its clocks off and marks
   it suspended (`etnaviv-remove-rpm`, new patch
   `drm-etnaviv-turn-the-core-clocks-off-on-remove`), also when user space
   keeps the device active. The patch it replaces released the clocks only
   as a side effect of undoing autosuspend.
+- ramoops: the pstore console record is on (`CONFIG_PSTORE_CONSOLE=y`,
+  new patch `arm64-defconfig-enable-the-pstore-console-record` in
+  `a733-ramoops-a7s`), so the region also keeps the console output of the
+  boot before a warm reset, not only panic and oops dumps. The text of the
+  region patch is the one with the console record again.
+  `CONFIG_PSTORE_RAM` stays a module.
+- 8250: all `CONFIG_SERIAL_8250_NR_UARTS` lines are registered at runtime
+  (`CONFIG_SERIAL_8250_RUNTIME_UARTS=8`, new series
+  `defconfig-8250-runtime`), so a serial alias of 4 or more keeps its tty
+  name. With UART3, UART4 and S_UART0 enabled, UART4 came up as ttyS2
+  before and is ttyS4 now (tested on Linux 7.3.6 with UART4 and alias
+  serial4).
+- Both defconfig patches were missing here since the first import
+  (470b99e).
 
 ## [7.3.6-R1] - 2026-11-24
 

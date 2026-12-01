@@ -56,7 +56,7 @@ index 4f060d3e5636..436352567256 100644
  	  This selects support for the SD/MMC Host Controller on
  	  Allwinner sunxi SoCs.
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 57f8167eec4f..9ee442008a1a 100644
+index 9182415d6036..525489632e96 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -39,6 +39,8 @@
@@ -229,7 +229,7 @@ index 57f8167eec4f..9ee442008a1a 100644
  };
  
  static const struct of_device_id sunxi_mmc_of_match[] = {
-@@ -2284,6 +2318,25 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -2285,6 +2319,25 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  		mmc->max_busy_timeout = SDXC_MAX_BUSY_TIMEOUT_MS;
  	}
  
@@ -255,7 +255,7 @@ index 57f8167eec4f..9ee442008a1a 100644
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -2368,6 +2421,14 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
+@@ -2369,6 +2422,14 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
  
  	enable_irq(host->irq);
  
@@ -270,7 +270,7 @@ index 57f8167eec4f..9ee442008a1a 100644
  	return 0;
  }
  
-@@ -2376,6 +2437,9 @@ static int sunxi_mmc_runtime_suspend(struct device *dev)
+@@ -2377,6 +2438,9 @@ static int sunxi_mmc_runtime_suspend(struct device *dev)
  	struct mmc_host	*mmc = dev_get_drvdata(dev);
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  

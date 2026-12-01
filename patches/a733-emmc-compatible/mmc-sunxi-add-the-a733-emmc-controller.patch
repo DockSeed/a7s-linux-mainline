@@ -21,7 +21,7 @@ Assisted-by: LLM
  1 file changed, 19 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index b48559a6e780..017c85a87d64 100644
+index a962b6e5e9cd..f94e34df0a4c 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -2079,6 +2079,24 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {

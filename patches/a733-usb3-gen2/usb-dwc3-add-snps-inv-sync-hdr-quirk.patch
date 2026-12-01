@@ -61,7 +61,7 @@ index fd5c2cd36c59..e81fa75cc489 100644
  	dwc->tx_de_emphasis = tx_de_emphasis;
  
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index f3dabb37f806..6bbf40037678 100644
+index 267c922ca11b..cc7bea2ac8bc 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
 @@ -677,6 +677,12 @@
@@ -77,7 +77,7 @@ index f3dabb37f806..6bbf40037678 100644
  
  /* Structures */
  
-@@ -1179,6 +1185,7 @@ struct dwc3_glue_ops {
+@@ -1180,6 +1186,7 @@ struct dwc3_glue_ops {
   * @dis_split_quirk: set to disable split boundary.
   * @enable_usb2_transceiver_delay: Set to insert a delay before the
   *			assertion of the TxValid signal during a HS Chirp.
@@ -85,7 +85,7 @@ index f3dabb37f806..6bbf40037678 100644
   * @sys_wakeup: set if the device may do system wakeup.
   * @wakeup_configured: set if the device is configured for remote wakeup.
   * @suspended: set to track suspend event due to U3/L2.
-@@ -1434,6 +1441,7 @@ struct dwc3 {
+@@ -1435,6 +1442,7 @@ struct dwc3 {
  
  	unsigned		dis_split_quirk:1;
  	unsigned		enable_usb2_transceiver_delay:1;

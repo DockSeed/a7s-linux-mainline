@@ -45,7 +45,7 @@ Assisted-by: LLM
  1 file changed, 357 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index f89c985c9a1a..cb68adde3cda 100644
+index b97c68950002..8fefd94c2486 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -19,6 +19,7 @@
@@ -564,7 +564,7 @@ index f89c985c9a1a..cb68adde3cda 100644
  };
  
  static const struct of_device_id sunxi_mmc_of_match[] = {
-@@ -1796,6 +2134,8 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1797,6 +2135,8 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	host->mmc = mmc;
  	spin_lock_init(&host->lock);
  	INIT_DELAYED_WORK(&host->data_work, sunxi_mmc_data_work);
@@ -573,7 +573,7 @@ index f89c985c9a1a..cb68adde3cda 100644
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -1870,6 +2210,12 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1871,6 +2211,12 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	if (host->cfg->can_auto_cmd23)
  		mmc->caps |= MMC_CAP_CMD23;
  
@@ -586,7 +586,7 @@ index f89c985c9a1a..cb68adde3cda 100644
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -1926,6 +2272,8 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+@@ -1927,6 +2273,8 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
  
  	mmc_remove_host(mmc);
  	cancel_delayed_work_sync(&host->data_work);

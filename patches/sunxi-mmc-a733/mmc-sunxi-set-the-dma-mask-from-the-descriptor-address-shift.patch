@@ -22,10 +22,10 @@ Assisted-by: LLM
  1 file changed, 10 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index d24fc97ea5b1..6ae07a72b31b 100644
+index 507e1f28307c..79cff77ec051 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1387,6 +1387,16 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1388,6 +1388,16 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	if (ret)
  		return ret;
  

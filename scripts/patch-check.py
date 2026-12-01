@@ -25,7 +25,7 @@ Checks, all findings collected (no fail-fast):
   b) every listed patch: a git format-patch file; tag rules of CONTRIBUTING.md
      for our own patches and for patches from other authors (their own
      Assisted-by in any upstream form; ours, after the "[ adapted" note,
-     as 'LLM [tool...]')
+     as 'LLM [tool...]', only on older patches: new ones carry none)
   c) kernel series: applies with git am to the pristine tarball, in order, and
      every stored file is byte for byte what the canonical format-patch
      command exports from the applied commit
@@ -96,9 +96,10 @@ OWN_FORBIDDEN = ["Signed-off-by", "Co-developed-by", "Tested-by"]
 NO_AI_TAGS = ["Signed-off-by", "Co-developed-by", "Reviewed-by", "Tested-by",
               "Co-Authored-By"]
 AI_NAME = re.compile(r"claude|anthropic", re.I)
-# Ours: "LLM [tool...]", as mainline writes it. Patches by other authors keep
-# whatever form upstream used (e.g. "Assisted-by: LLM coccinelle"); ours on
-# such a patch is the last Assisted-by, after the "[ adapted" note.
+# Ours, on older patches: "LLM [tool...]", as mainline wrote it. Patches by
+# other authors keep whatever form upstream used (e.g. "Assisted-by: LLM
+# coccinelle"); ours on such a patch is the last Assisted-by, after the
+# "[ adapted" note.
 ASSISTED_RE = re.compile(r"^Assisted-by: LLM( \S+)*$")
 UPSTREAM_ASSISTED_RE = re.compile(r"^Assisted-by: \S+( \S+)*$")
 # The earlier form, "Claude:MODEL [tool...]", is a finding.
@@ -152,6 +153,8 @@ GIT_ENV = {
 MARKER = "patch-check-tarball"   # in .git of a --workdir tree
 
 findings = []
+# Our own patches that still carry Assisted-by: tolerated, reported once.
+tagged_own = []
 
 
 class Broken(Exception):
@@ -322,8 +325,12 @@ def parse_patch(path, rel):
         for t in OWN_FORBIDDEN:
             if count(t):
                 finding(rel, f"our own patch carries {t} (see CONTRIBUTING.md)")
-        if count("Assisted-by") != 1:
-            finding(rel, "our own patch needs exactly one Assisted-by "
+        # Mainline dropped the tag (2026-10-13): new patches carry none, older
+        # ones keep theirs. Tolerated (reported in one notice), at most once.
+        if count("Assisted-by"):
+            tagged_own.append(rel)
+        if count("Assisted-by") > 1:
+            finding(rel, "our own patch has more than one Assisted-by "
                     f"(has {count('Assisted-by')})")
         if not any(l.startswith(TESTED_ON) and l[len(TESTED_ON):].strip()
                    for l in message):
@@ -689,6 +696,11 @@ def main():
     except OSError as e:
         print(f"::error::patch-check could not run: {e}")
         return 2
+    if tagged_own:
+        print(f"::notice::{len(tagged_own)} own patch(es) still carry "
+              "Assisted-by: tolerated, but new patches carry none (mainline "
+              "dropped the tag on 2026-10-13, CONTRIBUTING.md); last one: "
+              f"{tagged_own[-1]}")
     for path, msg, detail in findings:
         print(f"::error::{path}: {msg}")
         for d in detail:

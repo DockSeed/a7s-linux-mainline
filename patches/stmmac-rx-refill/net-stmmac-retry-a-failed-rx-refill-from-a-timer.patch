@@ -40,7 +40,7 @@ Assisted-by: LLM
  2 files changed, 30 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index 9cdad8430856..0f56d118575d 100644
+index 6f34cae04f19..a900e85423f6 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
 @@ -145,6 +145,7 @@ struct stmmac_channel {
@@ -52,10 +52,10 @@ index 9cdad8430856..0f56d118575d 100644
  
  struct stmmac_fpe_cfg {
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
+index fa4bd6a3a1bf..320e32a38a59 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -85,6 +85,7 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
+@@ -86,6 +86,7 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
  #define STMMAC_XSK_TX_BUDGET_MAX	256
  #define STMMAC_TX_XSK_AVAIL		16
  #define STMMAC_RX_FILL_BATCH		16
@@ -63,7 +63,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  
  #define STMMAC_XDP_PASS		0
  #define STMMAC_XDP_CONSUMED	BIT(0)
-@@ -153,6 +154,7 @@ static irqreturn_t stmmac_msi_intr_rx(int irq, void *data);
+@@ -154,6 +155,7 @@ static irqreturn_t stmmac_msi_intr_rx(int irq, void *data);
  static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue);
  static void stmmac_reset_tx_queue(struct stmmac_priv *priv, u32 queue);
  static void stmmac_reset_queues_param(struct stmmac_priv *priv);
@@ -71,7 +71,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue);
  static void stmmac_flush_tx_descriptors(struct stmmac_priv *priv, int queue);
  static void stmmac_set_dma_operation_mode(struct stmmac_priv *priv, u32 txmode,
-@@ -283,6 +285,9 @@ static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
+@@ -284,6 +286,9 @@ static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
  		if (queue < tx_queues_cnt)
  			napi_disable(&ch->tx_napi);
  	}
@@ -81,7 +81,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  }
  
  /**
-@@ -327,8 +332,13 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
+@@ -328,8 +333,13 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
  			continue;
  		}
  
@@ -96,7 +96,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  		if (queue < tx_queues_cnt)
  			napi_enable(&ch->tx_napi);
  	}
-@@ -6006,6 +6016,13 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+@@ -6074,6 +6084,13 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
  	return count;
  }
  
@@ -110,7 +110,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  static int stmmac_napi_poll_rx(struct napi_struct *napi, int budget)
  {
  	struct stmmac_channel *ch =
-@@ -6021,6 +6038,15 @@ static int stmmac_napi_poll_rx(struct napi_struct *napi, int budget)
+@@ -6089,6 +6106,15 @@ static int stmmac_napi_poll_rx(struct napi_struct *napi, int budget)
  	u64_stats_update_end(&rxq_stats->napi_syncp);
  
  	work_done = stmmac_rx(priv, budget, chan);
@@ -126,7 +126,7 @@ index 8a8e9f71e6f9..2c8b3a8cf7dc 100644
  	if (work_done < budget && napi_complete_done(napi, work_done)) {
  		unsigned long flags;
  
-@@ -7606,6 +7632,8 @@ static void stmmac_napi_add(struct net_device *dev)
+@@ -7674,6 +7700,8 @@ static void stmmac_napi_add(struct net_device *dev)
  
  		if (queue < priv->plat->rx_queues_to_use) {
  			netif_napi_add(dev, &ch->rx_napi, stmmac_napi_poll_rx);

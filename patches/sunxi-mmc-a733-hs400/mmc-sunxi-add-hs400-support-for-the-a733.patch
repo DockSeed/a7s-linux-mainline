@@ -22,7 +22,7 @@ Assisted-by: LLM
  1 file changed, 59 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 4da9a751c6f6..ee320d9d942e 100644
+index a636d065cd0e..27166e10b999 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -68,6 +68,7 @@
@@ -143,7 +143,7 @@ index 4da9a751c6f6..ee320d9d942e 100644
  };
  
  static const struct of_device_id sunxi_mmc_of_match[] = {
-@@ -1572,8 +1620,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1573,8 +1621,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  		mmc->caps2 &= ~MMC_CAP2_HS200;
  	}
  

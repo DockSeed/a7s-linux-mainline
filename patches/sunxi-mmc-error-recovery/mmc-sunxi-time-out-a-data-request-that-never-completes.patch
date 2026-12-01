@@ -38,7 +38,7 @@ Assisted-by: LLM
  1 file changed, 123 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index cf2880069a52..f89c985c9a1a 100644
+index 99b6158bcfaf..b97c68950002 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -36,6 +36,7 @@
@@ -211,7 +211,7 @@ index cf2880069a52..f89c985c9a1a 100644
  	mmc_writel(host, REG_IMASK, host->sdio_imask | imask);
  	mmc_writel(host, REG_CARG, cmd->arg);
  	mmc_writel(host, REG_CMDR, cmd_val);
-@@ -1674,6 +1795,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1675,6 +1796,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	host->dev = &pdev->dev;
  	host->mmc = mmc;
  	spin_lock_init(&host->lock);
@@ -219,7 +219,7 @@ index cf2880069a52..f89c985c9a1a 100644
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -1803,6 +1925,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+@@ -1804,6 +1926,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  
  	mmc_remove_host(mmc);

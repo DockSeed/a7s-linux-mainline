@@ -21,7 +21,7 @@ Assisted-by: LLM
  1 file changed, 27 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 8fe2f4934542..d5c8234ff9bc 100644
+index 267b56e5b0eb..0f0cad9fe62e 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -74,6 +74,7 @@
@@ -92,7 +92,7 @@ index 8fe2f4934542..d5c8234ff9bc 100644
  };
  
  static const struct sunxi_mmc_clk_delay sunxi_mmc_clk_delays[] = {
-@@ -1672,8 +1698,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1673,8 +1699,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	}
  
  	if (!host->cfg->can_hs400)

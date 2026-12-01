@@ -106,7 +106,6 @@ a733-power-a7s/arm64-dts-allwinner-a733-cubie-a7s-add-the-axp318w-pmic.patch
 
 # mmc: sunxi: probe error paths unwound, runtime resume fails when the
 # controller does not reset -- ours, not posted
-sunxi-mmc-probe-fixes/mmc-sunxi-unwind-the-probe-error-paths.patch
 sunxi-mmc-probe-fixes/mmc-sunxi-fail-the-runtime-resume-if-the-controller-does-not-reset.patch
 
 # mmc: sunxi: A733 support: DMA mask, single-block stop, A733 config with
@@ -589,9 +588,10 @@ hwspinlock-sun6i-d1/dt-bindings-hwlock-sun6i-add-compatible-for-allwinner-d1.pat
 a733-hwspinlock/dt-bindings-hwlock-sun6i-add-compatible-for-allwinner-a733.patch
 a733-hwspinlock/arm64-dts-allwinner-a733-add-the-hardware-spinlock.patch
 a733-hwspinlock/arm64-defconfig-enable-the-allwinner-hardware-spinlock-driver.patch
-# Cubie A7S ramoops: 1 MiB pstore region in DRAM at 0x60000000 -- ours,
-# not posted
+# Cubie A7S ramoops: 1 MiB pstore region in DRAM at 0x60000000, the pstore
+# console record in defconfig -- ours, not posted
 a733-ramoops-a7s/arm64-dts-allwinner-a733-cubie-a7s-add-a-ramoops-region.patch
+a733-ramoops-a7s/arm64-defconfig-enable-the-pstore-console-record.patch
 # A733 S_IR_RX: binding with the A733 compatible (fallback to the A31
 # receiver, no driver change), the node and the PL6 pin group -- ours, not
 # posted
@@ -662,6 +662,10 @@ a733-ccu-pll-ref/clk-sunxi-ng-a733-select-pll_ref-as-the-input-of-the-plls.patch
 a733-j6-cpus/arm64-dts-allwinner-a733-add-the-s_uart0-pin-group-on-pm3-pm4.patch
 a733-j6-cpus/arm64-dts-allwinner-a733-add-the-s_uart1-controller.patch
 a733-j6-cpus/arm64-dts-allwinner-a733-add-the-s_twi2-controller.patch
+
+# 8250: register all CONFIG_SERIAL_8250_NR_UARTS lines at runtime, so a
+# serial alias of 4 or more keeps its tty name -- ours, not posted
+defconfig-8250-runtime/arm64-defconfig-register-all-8250-ports-at-runtime.patch
 
 # sun8i mixer: the VI layers of DE3 and newer blend formats with alpha
 # pre-multiplied and offer it as their only pixel blend mode -- ours, not

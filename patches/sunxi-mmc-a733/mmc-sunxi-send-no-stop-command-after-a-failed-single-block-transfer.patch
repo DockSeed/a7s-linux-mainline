@@ -21,7 +21,7 @@ Assisted-by: LLM
  1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 6ae07a72b31b..f854e1b5e4e7 100644
+index 79cff77ec051..627c1214305a 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -506,6 +506,21 @@ static void sunxi_mmc_dump_errinfo(struct sunxi_mmc_host *host)
