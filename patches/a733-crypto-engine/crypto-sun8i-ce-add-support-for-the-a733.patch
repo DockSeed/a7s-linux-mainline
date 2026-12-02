@@ -3,14 +3,18 @@ From: Norman Herms <dockseed@proton.me>
 Date: Mon, 12 Oct 2026 20:00:00 +0200
 Subject: [PATCH] crypto: sun8i-ce - Add support for the A733
 
-The A733 crypto engine keeps the registers and algorithm codes of the
-earlier engines but takes other task descriptors (A733 manual, section
-19.1): symmetric and hash/RNG tasks have their own layouts, addresses
-are 40-bit byte addresses in five bytes and the scatter-gather lengths
-are in bytes (19.1.4.14, 19.1.4.15). Each channel feeds one algorithm
-unit and has its own load bit in CE_TLR, CE_ISR holds a done and a fail
-status and CE_ESR an error code per channel, and there is no CE_CTR
-(19.1.7).
+The A733 crypto engine has the task descriptor address, interrupt, task
+load and error registers at the offsets of the earlier engines and the
+same cipher codes (AES 0, DES 1, 3DES 2), but other hash and TRNG codes
+and other task descriptors (A733 manual, section 19.1). Symmetric and
+hash/RNG tasks have their own layouts; the hash/RNG task selects MD5 to
+SHA512 with 0 to 5 and the TRNG with 2 (16 to 21 and 48 or 0x1c on the
+earlier engines). Addresses are 40-bit byte addresses in five bytes and
+the scatter-gather lengths are in bytes (19.1.4.14, 19.1.4.15). Each
+channel feeds one algorithm unit and has its own load bit in CE_TLR,
+CE_ISR holds a done and a fail status and CE_ESR an error code per
+channel, and 0x04 holds bits 39:32 of the task descriptor address
+instead of CE_CTR (19.1.7).
 
 Add a variant flag for this interface. The two layouts share the
 descriptor memory with struct ce_task in a union; the first four words
