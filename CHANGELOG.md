@@ -13,6 +13,25 @@ version of the mainline kernel the recipe builds, as `uname -r` begins
 new kernel version. Pushing such a tag builds it; the text of the draft
 release is the section below with the same name.
 
+## [7.3.8-R1] - 2026-12-08
+
+Release: the recipe of 7.3.7-R1 on Linux 7.3.8.
+
+### Changed
+
+- The kernel is Linux 7.3.8 instead of 7.3.7. No patch of the series is
+  part of 7.3.8: every patch applies, and 7.3.8 changes only two files
+  that our patches also change (`gpiolib.c`, `stmmac_main.c`), for other
+  fixes. Two patches are exported again because 7.3.8 moves their hunks
+  (`gpiolib-hog`, `stmmac-rx-refill`); their changes are the same.
+  `savedefconfig` gives the same `a7s_defconfig`.
+
+### Fixed
+
+- README: two builds give the same `SHA256SUMS` only from the same commit,
+  not just the same tree, because `MANIFEST` records the commit; it does so
+  only in a git clone, not in a source archive or a `git worktree`.
+
 ## [7.3.7-R1] - 2026-12-01
 
 Release: the recipe of 7.3.6-R1 on Linux 7.3.7, with the pstore console record

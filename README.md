@@ -1,7 +1,7 @@
 # a7s-linux-mainline
 
 Linux kernel patches for the **Radxa Cubie A7S** (Allwinner A733), on top
-of Linux 7.3.7, and a script that builds the kernel from them.
+of Linux 7.3.8, and a script that builds the kernel from them.
 
 **What it is:** a kernel you build yourself and install on a system that
 already runs on the board. It goes together with the boot chain from
@@ -47,8 +47,8 @@ Log in again after installing it, otherwise `podman build` fails with
 | `SHA256SUMS` | checksums of the files above |
 
 Both tarballs have the one top directory `a7s-linux-mainline-<release>/`.
-`<release>` is `7.3.7-a7s` by default, `7.3.7-a7s-r1` for the release
-`v7.3.7-R1`. Releases also come ready built, see [Releases](#releases).
+`<release>` is `7.3.8-a7s` by default, `7.3.8-a7s-r1` for the release
+`v7.3.8-R1`. Releases also come ready built, see [Releases](#releases).
 
 ## Install
 
@@ -74,10 +74,12 @@ A7S_CONFIG_FRAGMENT=my.config ./build.sh
 The builder image is pinned: base image by digest, packages from a fixed
 Debian snapshot (`build-env/packages-<arch>.lock`). The build time comes
 from the kernel.org tarball, and the tarballs are written with sorted
-names, fixed times, owners and modes, so that two builds of the same tree
-give the same `SHA256SUMS`; compare them to check. x86_64 (cross compiler)
-and arm64 (native compiler) hosts give different results: the compiler
-name ends up in the kernel config.
+names, fixed times, owners and modes, so that two builds of the same commit
+from a git clone give the same `SHA256SUMS`; compare them to check.
+`MANIFEST` records the commit only when the checkout is a git repository
+the build container can read, not in a source archive or a `git worktree`.
+x86_64 (cross compiler) and arm64 (native compiler) hosts give different
+results: the compiler name ends up in the kernel config.
 
 ## Clean up
 
@@ -143,7 +145,7 @@ the host (see `stage_config` in `scripts/build.sh`).
 
 ## Releases
 
-A release is named `v<version>-R<n>` (`v7.3.7-R1`), a test build
+A release is named `v<version>-R<n>` (`v7.3.8-R1`), a test build
 `v<version>-T<n>`; `<version>` is the kernel version as `uname -r` begins.
 GitHub Actions ([release.yml](.github/workflows/release.yml)) builds the
 tagged commit with `./build.sh` and `./build.sh release` in the same pinned
@@ -176,7 +178,7 @@ archive of the tag, which GitHub adds to every release, are the
 corresponding source (GPL-2.0).
 
 To check a release: `sha256sum -c SHA256SUMS`, then build the tagged
-commit on x86_64 with the revision of the tag (`r1` for `v7.3.7-R1`) and
+commit on x86_64 with the revision of the tag (`r1` for `v7.3.8-R1`) and
 compare:
 
 ```
