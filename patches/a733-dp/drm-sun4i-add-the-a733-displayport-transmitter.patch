@@ -19,10 +19,10 @@ AUX requests follow section 15.4.7; the end of a request is taken from
 the latched reply bits, cleared before each request. The AUX divider is
 the bus clock in MHz, and the AUX PHY is powered while a sink is
 reported, or for the one request that looks for it. Modes must fit the
-link at 8 bits per component. Pixel clocks above 154 MHz, the highest
-this pipe has carried, are refused; that is a tested value, not a limit
-of the hardware. Whether the TCON can make the pixel clock of a mode is
-checked by its CRTC.
+link at 8 bits per component. Pixel clocks above 300 MHz are refused:
+this pipe has carried 297 MHz, 3840x1080 at 60 Hz; that is a tested
+value, not a limit of the hardware. Whether the TCON can make the pixel
+clock of a mode is checked by its CRTC.
 
 Seen on the Radxa Cubie A7S: with the monitor already plugged in when the
 driver binds, the connector stayed disconnected and no mode was found.
@@ -240,7 +240,7 @@ index 000000000000..4dca05f3bbf7
 + * It is a tested value, not a limit of the hardware; raise it only with a
 + * measurement.
 + */
-+#define SUN60I_DP_PIXEL_CLOCK_MAX_KHZ		154000
++#define SUN60I_DP_PIXEL_CLOCK_MAX_KHZ		300000
 +
 +#define SUN60I_DP_MAX_LANES			4
 +#define SUN60I_DP_MAX_LEVEL			3
