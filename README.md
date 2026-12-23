@@ -199,10 +199,10 @@ kernel.org tarball's.
 
 Applies the series with `git am`, checks `patches/series`, the tags and
 the format from [CONTRIBUTING.md](CONTRIBUTING.md), and runs
-`checkpatch.pl --strict` on our patches. Each upstream commit our
-patches name (`Fixes:`, `commit <id> ("<subject>")`) must exist in
-torvalds/linux on git.kernel.org with that subject; this needs network
-access. GitHub Actions runs this and a full build on pull requests and
+`checkpatch.pl --strict` on our patches and on contributed ones. Each
+upstream commit these name (`Fixes:`, `commit <id> ("<subject>")`) must
+exist in torvalds/linux on git.kernel.org with that subject; this needs
+network access. GitHub Actions runs this and a full build on pull requests and
 pushes to `main`. It uploads nothing.
 
 ## Signing keys
@@ -237,8 +237,9 @@ Not supported yet:
 - Suspend: it resets the board, so the configuration switches
   `CONFIG_SUSPEND` off.
 
-Our patches are written with an AI assistant. Patches by other authors
-are taken as posted or as applied upstream. No kernel developer has
+Our patches are written with an AI assistant. Patches from upstream are
+taken as posted or as applied there; contributed patches name their
+author. No kernel developer has
 reviewed our code yet. New patches carry no `Assisted-by` trailer, as in
 mainline since 2026-10-13; older ones still do
 ([CONTRIBUTING.md](CONTRIBUTING.md)).
