@@ -13,6 +13,39 @@ version of the mainline kernel the recipe builds, as `uname -r` begins
 new kernel version. Pushing such a tag builds it; the text of the draft
 release is the section below with the same name.
 
+## [7.3.10-R1] - 2026-12-23
+
+Release: the recipe of 7.3.8-R1 on Linux 7.3.10, with a fix for errors on the
+SD card and eMMC.
+
+### Changed
+
+- The kernel is Linux 7.3.10 instead of 7.3.8. 7.3.10 carries
+  64b7a47c24cd ("gpiolib: use the of_xlate() result when hogging lines"),
+  Bartosz Golaszewski's fix, the same change as our `gpiolib-hog` except
+  for a comment, so that patch is dropped.
+- `mmc-sunxi-reset-the-controller-when-the-stop-command-fails` is adapted
+  to 14dbf08fd849 ("mmc: sunxi: Report manual stop errors correctly") in
+  7.3.10: a failed manual stop sets the error of the stop command, a
+  successful one clears it, as in 7.3.10; the controller reset is the same.
+- The text of the `stmmac-rbue` patch now names 686b5f47f8cc ("net: stmmac:
+  Clear DMA errors for multi-channel interrupts"), which 7.3.10 carries. It
+  clears the status, so the interrupt no longer stays asserted; this was not
+  measured on the board. The patch still keeps the interrupt off, and its
+  change is the same.
+- 30 more patches are exported again because 7.3.9 and 7.3.10 change the
+  files they touch; only their index lines and hunk positions differ.
+  `savedefconfig` gives the same `a7s_defconfig`.
+
+### Fixed
+
+- SD card and eMMC: the driver now reads the card's response to the stop
+  command that the controller sends by itself after a multi-block transfer
+  (`sunxi-mmc-stop-response`). Before, an error the card reported there went
+  unnoticed. A read is then repeated; after a write the kernel asks the card
+  how much was written. Checked on the SD card with an error bit set by a
+  test patch, not with a failing card and not on eMMC.
+
 ## [7.3.8-R1] - 2026-12-08
 
 Release: the recipe of 7.3.7-R1 on Linux 7.3.8.

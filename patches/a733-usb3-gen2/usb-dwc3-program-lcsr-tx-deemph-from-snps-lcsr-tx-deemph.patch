@@ -25,7 +25,7 @@ Assisted-by: LLM
  2 files changed, 26 insertions(+)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index e81fa75cc489..075ea9adafa6 100644
+index a7b19a30ea5e..14e2e805c73d 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
 @@ -642,6 +642,20 @@ static void dwc3_config_soc_bus(struct dwc3 *dwc)

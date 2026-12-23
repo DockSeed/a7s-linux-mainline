@@ -28,7 +28,7 @@ Assisted-by: LLM
  1 file changed, 7 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 9ae2f8c7b51a..62d50fb58677 100644
+index 19e0db31cc0a..c6eb98a68044 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -316,6 +316,9 @@ struct sunxi_mmc_cfg {
@@ -51,7 +51,7 @@ index 9ae2f8c7b51a..62d50fb58677 100644
  	/* Enable CEATA support */
  	if (!host->cfg->no_ceata_funs)
  		mmc_writel(host, REG_FUNS, SDXC_CEATA_ON);
-@@ -1444,6 +1450,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -1446,6 +1452,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.thld_fifo_bytes = 1024,
  	.can_hs400 = true,
  	.ds_dl = 20,

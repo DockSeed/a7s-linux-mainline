@@ -37,7 +37,7 @@ Assisted-by: LLM
  1 file changed, 35 insertions(+)
 
 diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index 06692feb6d46..999e999d039e 100644
+index ef1541084ed4..9e47ca01ee8d 100644
 --- a/drivers/usb/typec/tcpm/tcpm.c
 +++ b/drivers/usb/typec/tcpm/tcpm.c
 @@ -296,6 +296,7 @@ enum frs_typec_current {
@@ -48,7 +48,7 @@ index 06692feb6d46..999e999d039e 100644
  
  struct pd_mode_data {
  	int svid_index;		/* current SVID index		*/
-@@ -607,6 +608,8 @@ struct tcpm_port {
+@@ -608,6 +609,8 @@ struct tcpm_port {
  
  	/* VDM Discovery State to determine message sent */
  	enum vdm_discovery_states vdm_discovery_state;
@@ -57,7 +57,7 @@ index 06692feb6d46..999e999d039e 100644
  
  	/* PD state for Vendor Defined Messages */
  	enum vdm_states vdm_state;
-@@ -2942,6 +2945,34 @@ static unsigned int vdm_ready_timeout(u32 vdm_hdr)
+@@ -2948,6 +2951,34 @@ static unsigned int vdm_ready_timeout(u32 vdm_hdr)
  	return timeout;
  }
  
@@ -92,7 +92,7 @@ index 06692feb6d46..999e999d039e 100644
  static void vdm_run_state_machine(struct tcpm_port *port)
  {
  	struct pd_message msg;
-@@ -3021,6 +3052,7 @@ static void vdm_run_state_machine(struct tcpm_port *port)
+@@ -3027,6 +3058,7 @@ static void vdm_run_state_machine(struct tcpm_port *port)
  		break;
  	case VDM_STATE_BUSY:
  		port->vdm_state = VDM_STATE_ERR_TMOUT;
@@ -100,7 +100,7 @@ index 06692feb6d46..999e999d039e 100644
  		if (port->ams != NONE_AMS)
  			tcpm_ams_finish(port);
  		break;
-@@ -5072,6 +5104,7 @@ static int tcpm_src_attach(struct tcpm_port *port)
+@@ -5078,6 +5110,7 @@ static int tcpm_src_attach(struct tcpm_port *port)
  	port->partner = NULL;
  
  	port->attached = true;
@@ -108,7 +108,7 @@ index 06692feb6d46..999e999d039e 100644
  	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
  
  	return 0;
-@@ -5234,6 +5267,7 @@ static int tcpm_snk_attach(struct tcpm_port *port)
+@@ -5240,6 +5273,7 @@ static int tcpm_snk_attach(struct tcpm_port *port)
  	port->partner = NULL;
  
  	port->attached = true;
@@ -116,7 +116,7 @@ index 06692feb6d46..999e999d039e 100644
  	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
  
  	return 0;
-@@ -6078,6 +6112,7 @@ static void run_state_machine(struct tcpm_port *port)
+@@ -6084,6 +6118,7 @@ static void run_state_machine(struct tcpm_port *port)
  		port->tcpc->set_pd_rx(port->tcpc, false);
  		tcpm_unregister_altmodes(port);
  		port->nr_sink_caps = 0;

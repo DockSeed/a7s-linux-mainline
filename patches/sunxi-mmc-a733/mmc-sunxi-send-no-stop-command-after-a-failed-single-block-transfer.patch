@@ -21,10 +21,10 @@ Assisted-by: LLM
  1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 79cff77ec051..627c1214305a 100644
+index 54fb61aa2c8c..5944d08799fe 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -506,6 +506,21 @@ static void sunxi_mmc_dump_errinfo(struct sunxi_mmc_host *host)
+@@ -508,6 +508,21 @@ static void sunxi_mmc_dump_errinfo(struct sunxi_mmc_host *host)
  		);
  }
  
@@ -46,7 +46,7 @@ index 79cff77ec051..627c1214305a 100644
  /* Called in interrupt context! */
  static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  {
-@@ -522,7 +537,8 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
+@@ -524,7 +539,8 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  
  		if (data) {
  			data->error = -ETIMEDOUT;

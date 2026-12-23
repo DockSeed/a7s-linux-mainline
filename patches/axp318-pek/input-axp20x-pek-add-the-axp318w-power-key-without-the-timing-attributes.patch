@@ -33,7 +33,7 @@ Assisted-by: LLM
  1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20x-pek.c
-index 24f9e9d893de..19a4d80f6989 100644
+index 2e7911ff49e7..4d086b0dea7f 100644
 --- a/drivers/input/misc/axp20x-pek.c
 +++ b/drivers/input/misc/axp20x-pek.c
 @@ -85,6 +85,10 @@ static const struct axp20x_info axp221_info = {
@@ -74,7 +74,7 @@ index 24f9e9d893de..19a4d80f6989 100644
  
  static irqreturn_t axp20x_pek_irq(int irq, void *pwr)
  {
-@@ -393,6 +415,10 @@ static const struct platform_device_id axp_pek_id_match[] = {
+@@ -399,6 +421,10 @@ static const struct platform_device_id axp_pek_id_match[] = {
  		.name = "axp221-pek",
  		.driver_data = (kernel_ulong_t)&axp221_info,
  	},

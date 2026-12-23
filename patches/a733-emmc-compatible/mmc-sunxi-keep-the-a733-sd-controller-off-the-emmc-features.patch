@@ -27,10 +27,10 @@ Assisted-by: LLM
  1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index f94e34df0a4c..4207de0fbcf2 100644
+index 8e866e869ba6..d7c803043450 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -2061,6 +2061,7 @@ static const struct sunxi_mmc_cfg sun50i_a100_emmc_cfg = {
+@@ -2063,6 +2063,7 @@ static const struct sunxi_mmc_cfg sun50i_a100_emmc_cfg = {
  	.needs_new_timings = true,
  };
  
@@ -38,7 +38,7 @@ index f94e34df0a4c..4207de0fbcf2 100644
  static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.idma_des_size_bits = 13,
  	.idma_des_shift = 2,
-@@ -2070,15 +2071,12 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -2072,15 +2073,12 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.no_ceata_funs = true,
  	/* burst 16, RX trigger level 15, TX trigger level 240 */
  	.fifoth = 0x300f00f0,

@@ -21,7 +21,7 @@ Assisted-by: LLM
  1 file changed, 27 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 267b56e5b0eb..0f0cad9fe62e 100644
+index e562110bb09d..b826bdd594d6 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -74,6 +74,7 @@
@@ -42,7 +42,7 @@ index 267b56e5b0eb..0f0cad9fe62e 100644
  #define SDXC_CAL_TIMEOUT	3	/* in seconds, 3s is enough*/
  
  struct sunxi_mmc_clk_delay {
-@@ -826,6 +830,18 @@ static int sunxi_mmc_clk_set_phase(struct sunxi_mmc_host *host,
+@@ -828,6 +832,18 @@ static int sunxi_mmc_clk_set_phase(struct sunxi_mmc_host *host,
  	return 0;
  }
  
@@ -61,7 +61,7 @@ index 267b56e5b0eb..0f0cad9fe62e 100644
  /*
   * Program the HS400 timing with the card clock gated: CRC status detection
   * for HS400, the default data sample phase, the data strobe delay and the
-@@ -854,6 +870,9 @@ static void sunxi_mmc_set_hs400(struct sunxi_mmc_host *host,
+@@ -856,6 +872,9 @@ static void sunxi_mmc_set_hs400(struct sunxi_mmc_host *host,
  	mmc_writel(host, REG_DS_DL_REG, rval);
  
  	mmc_writel(host, REG_EMMC_DSBD, hs400 ? SDXC_HS400_MD_EN : 0);
@@ -71,7 +71,7 @@ index 267b56e5b0eb..0f0cad9fe62e 100644
  }
  
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
-@@ -1240,6 +1259,12 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
+@@ -1242,6 +1261,12 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
  	return !!(mmc_readl(host, REG_STAS) & SDXC_CARD_DATA_BUSY);
  }
  
@@ -84,7 +84,7 @@ index 267b56e5b0eb..0f0cad9fe62e 100644
  /*
   * Called by the core once the bus runs in HS400. Read the EXT_CSD with every
   * data strobe delay and keep the middle of the longest passing window.
-@@ -1300,6 +1325,7 @@ static const struct mmc_host_ops sunxi_mmc_ops = {
+@@ -1302,6 +1327,7 @@ static const struct mmc_host_ops sunxi_mmc_ops = {
  	.card_hw_reset	 = sunxi_mmc_hw_reset,
  	.card_busy	 = sunxi_mmc_card_busy,
  	.execute_hs400_tuning = sunxi_mmc_execute_hs400_tuning,
@@ -92,7 +92,7 @@ index 267b56e5b0eb..0f0cad9fe62e 100644
  };
  
  static const struct sunxi_mmc_clk_delay sunxi_mmc_clk_delays[] = {
-@@ -1673,8 +1699,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1675,8 +1701,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	}
  
  	if (!host->cfg->can_hs400)

@@ -295,10 +295,10 @@ index a3cef061bd60..ba5b419a2591 100644
  
  #endif /* PVR_FW_STARTSTOP_H */
 diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index d70dd165eb17..75058f774c73 100644
+index 6a5587a0cd29..0157a708b40f 100644
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -126,7 +126,16 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
+@@ -127,7 +127,16 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
  		disable_irq(pvr_dev->irq);
  	}
  
@@ -316,7 +316,7 @@ index d70dd165eb17..75058f774c73 100644
  	if (err && rpm_suspend)
  		enable_irq(pvr_dev->irq);
  
-@@ -148,7 +157,12 @@ pvr_power_fw_enable(struct pvr_device *pvr_dev, bool rpm_resume)
+@@ -149,7 +158,12 @@ pvr_power_fw_enable(struct pvr_device *pvr_dev, bool rpm_resume)
  	err = pvr_wait_for_fw_boot(pvr_dev);
  	if (err) {
  		drm_err(from_pvr_device(pvr_dev), "Firmware failed to boot\n");

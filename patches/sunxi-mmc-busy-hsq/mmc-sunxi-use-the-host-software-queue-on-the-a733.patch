@@ -56,7 +56,7 @@ index 4f060d3e5636..436352567256 100644
  	  This selects support for the SD/MMC Host Controller on
  	  Allwinner sunxi SoCs.
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 9182415d6036..525489632e96 100644
+index 1f561e3328fc..5b395b58b008 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -39,6 +39,8 @@
@@ -112,7 +112,7 @@ index 9182415d6036..525489632e96 100644
  static int sunxi_mmc_reset_host(struct sunxi_mmc_host *host)
  {
  	unsigned long expire = jiffies + msecs_to_jiffies(250);
-@@ -813,7 +838,9 @@ static void sunxi_mmc_start_busy_wait(struct sunxi_mmc_host *host)
+@@ -815,7 +840,9 @@ static void sunxi_mmc_start_busy_wait(struct sunxi_mmc_host *host)
  	unsigned long delay = 0;
  
  	if (mrq->data)
@@ -123,7 +123,7 @@ index 9182415d6036..525489632e96 100644
  	else if (mrq->cmd->busy_timeout)
  		timeout_ms = mrq->cmd->busy_timeout;
  
-@@ -844,7 +871,11 @@ static struct mmc_request *sunxi_mmc_end_busy_wait(struct sunxi_mmc_host *host,
+@@ -846,7 +873,11 @@ static struct mmc_request *sunxi_mmc_end_busy_wait(struct sunxi_mmc_host *host,
  	s64 us = ktime_us_delta(ktime_get(), host->busy_start);
  
  	if (still_busy) {
@@ -136,7 +136,7 @@ index 9182415d6036..525489632e96 100644
  			dev_warn(mmc_dev(host->mmc),
  				 "write: card still busy after %lld us, left to the core's status poll\n",
  				 us);
-@@ -863,6 +894,8 @@ static struct mmc_request *sunxi_mmc_end_busy_wait(struct sunxi_mmc_host *host,
+@@ -865,6 +896,8 @@ static struct mmc_request *sunxi_mmc_end_busy_wait(struct sunxi_mmc_host *host,
  
  	if (still_busy && !mrq->data)
  		mrq->cmd->error = -ETIMEDOUT;
@@ -145,7 +145,7 @@ index 9182415d6036..525489632e96 100644
  
  	return mrq;
  }
-@@ -877,7 +910,7 @@ static void sunxi_mmc_complete_deferred(struct sunxi_mmc_host *host,
+@@ -879,7 +912,7 @@ static void sunxi_mmc_complete_deferred(struct sunxi_mmc_host *host,
  	if (ret == IRQ_WAKE_THREAD)
  		sunxi_mmc_handle_manual_stop(host->irq, host);
  	else
@@ -154,7 +154,7 @@ index 9182415d6036..525489632e96 100644
  }
  
  /*
-@@ -961,7 +994,7 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
+@@ -963,7 +996,7 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
  	mrq = sunxi_mmc_end_busy_wait(host, busy, "DAT0 poll");
  	spin_unlock_irqrestore(&host->lock, iflags);
  
@@ -163,7 +163,7 @@ index 9182415d6036..525489632e96 100644
  }
  
  /*
-@@ -1099,10 +1132,10 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
+@@ -1101,10 +1134,10 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  	spin_unlock(&host->lock);
  
  	if (finalize && ret == IRQ_HANDLED)
@@ -176,7 +176,7 @@ index 9182415d6036..525489632e96 100644
  
  	if (sdio_int)
  		mmc_signal_sdio_irq(host->mmc);
-@@ -1158,7 +1191,7 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
+@@ -1160,7 +1193,7 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
  	host->manual_stop_mrq = NULL;
  	spin_unlock_irqrestore(&host->lock, iflags);
  
@@ -185,7 +185,7 @@ index 9182415d6036..525489632e96 100644
  
  	return IRQ_HANDLED;
  }
-@@ -1230,7 +1263,7 @@ static void sunxi_mmc_data_work(struct work_struct *work)
+@@ -1232,7 +1265,7 @@ static void sunxi_mmc_data_work(struct work_struct *work)
  				mmc_readl(host, REG_STAS));
  	}
  
@@ -194,7 +194,7 @@ index 9182415d6036..525489632e96 100644
  }
  
  static int sunxi_mmc_oclk_onoff(struct sunxi_mmc_host *host, u32 oclk_en)
-@@ -1715,7 +1748,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1717,7 +1750,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  	/* Check for set_ios errors (should never happen) */
  	if (host->ferror) {
  		mrq->cmd->error = host->ferror;
@@ -203,7 +203,7 @@ index 9182415d6036..525489632e96 100644
  		return;
  	}
  
-@@ -1725,7 +1758,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1727,7 +1760,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  			dev_err(mmc_dev(mmc), "map DMA failed\n");
  			cmd->error = ret;
  			data->error = ret;
@@ -212,7 +212,7 @@ index 9182415d6036..525489632e96 100644
  			return;
  		}
  	}
-@@ -1784,7 +1817,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1786,7 +1819,7 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  
  		dev_err(mmc_dev(mmc), "request already pending\n");
  		mrq->cmd->error = -EBUSY;
@@ -221,7 +221,7 @@ index 9182415d6036..525489632e96 100644
  		return;
  	}
  
-@@ -2022,6 +2055,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -2024,6 +2057,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.ds_dl = 20,
  	.needs_a12a_init = true,
  	.can_wait_busy = true,
@@ -229,7 +229,7 @@ index 9182415d6036..525489632e96 100644
  };
  
  static const struct of_device_id sunxi_mmc_of_match[] = {
-@@ -2285,6 +2319,25 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -2287,6 +2321,25 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  		mmc->max_busy_timeout = SDXC_MAX_BUSY_TIMEOUT_MS;
  	}
  
@@ -255,7 +255,7 @@ index 9182415d6036..525489632e96 100644
  	ret = mmc_of_parse(mmc);
  	if (ret)
  		goto error_free_dma;
-@@ -2369,6 +2422,14 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
+@@ -2371,6 +2424,14 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
  
  	enable_irq(host->irq);
  
@@ -270,7 +270,7 @@ index 9182415d6036..525489632e96 100644
  	return 0;
  }
  
-@@ -2377,6 +2438,9 @@ static int sunxi_mmc_runtime_suspend(struct device *dev)
+@@ -2379,6 +2440,9 @@ static int sunxi_mmc_runtime_suspend(struct device *dev)
  	struct mmc_host	*mmc = dev_get_drvdata(dev);
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  

@@ -20,7 +20,7 @@ Assisted-by: LLM
  1 file changed, 45 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 7c72605377c7..a636d065cd0e 100644
+index 050855b5bcf8..2289d2b4ce15 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -9,6 +9,7 @@
@@ -65,7 +65,7 @@ index 7c72605377c7..a636d065cd0e 100644
  };
  
  struct sunxi_mmc_host {
-@@ -1040,6 +1054,34 @@ static void sunxi_mmc_hw_reset(struct mmc_host *mmc)
+@@ -1042,6 +1056,34 @@ static void sunxi_mmc_hw_reset(struct mmc_host *mmc)
  	udelay(300);
  }
  
@@ -100,7 +100,7 @@ index 7c72605377c7..a636d065cd0e 100644
  static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  {
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
-@@ -1125,6 +1167,8 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1127,6 +1169,8 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  	if (data) {
  		mmc_writel(host, REG_BLKSZ, data->blksz);
  		mmc_writel(host, REG_BCNTR, data->blksz * data->blocks);
@@ -109,7 +109,7 @@ index 7c72605377c7..a636d065cd0e 100644
  		sunxi_mmc_start_dma(host, data);
  	}
  
-@@ -1258,6 +1302,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -1260,6 +1304,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	/* burst 16, RX trigger level 15, TX trigger level 240 */
  	.fifoth = 0x300f00f0,
  	.can_auto_cmd23 = true,

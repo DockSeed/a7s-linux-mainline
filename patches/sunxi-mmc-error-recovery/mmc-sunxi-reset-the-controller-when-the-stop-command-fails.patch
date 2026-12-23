@@ -35,11 +35,11 @@ still in HS400 enhanced strobe.
 
 Assisted-by: LLM
 ---
- drivers/mmc/host/sunxi-mmc.c | 60 ++++++++++++++++++++++++++++++------
- 1 file changed, 51 insertions(+), 9 deletions(-)
+ drivers/mmc/host/sunxi-mmc.c | 64 +++++++++++++++++++++++++++++-------
+ 1 file changed, 53 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 62d50fb58677..99b6158bcfaf 100644
+index c6eb98a68044..31f591740350 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -508,7 +508,8 @@ static void sunxi_mmc_start_dma(struct sunxi_mmc_host *host,
@@ -52,7 +52,7 @@ index 62d50fb58677..99b6158bcfaf 100644
  				       struct mmc_request *req)
  {
  	u32 arg, cmd_val, ri;
-@@ -535,15 +536,21 @@ static void sunxi_mmc_send_manual_stop(struct sunxi_mmc_host *host,
+@@ -535,17 +536,23 @@ static void sunxi_mmc_send_manual_stop(struct sunxi_mmc_host *host,
  		 time_before(jiffies, expire));
  
  	if (!(ri & SDXC_COMMAND_DONE) || (ri & SDXC_INTERRUPT_ERROR_BIT)) {
@@ -62,23 +62,27 @@ index 62d50fb58677..99b6158bcfaf 100644
 +			ri, mmc_readl(host, REG_STAS),
 +			mmc_readl(host, REG_CMDR));
  		if (req->stop)
- 			req->stop->resp[0] = -ETIMEDOUT;
+ 			req->stop->error = -ETIMEDOUT;
 -	} else {
--		if (req->stop)
+-		if (req->stop) {
 -			req->stop->resp[0] = mmc_readl(host, REG_RESP0);
+-			req->stop->error = 0;
+-		}
 +		mmc_writel(host, REG_RINTR, 0xffff);
 +		return false;
++	}
++
++	if (req->stop) {
++		req->stop->resp[0] = mmc_readl(host, REG_RESP0);
++		req->stop->error = 0;
  	}
  
-+	if (req->stop)
-+		req->stop->resp[0] = mmc_readl(host, REG_RESP0);
-+
  	mmc_writel(host, REG_RINTR, 0xffff);
 +	return true;
  }
  
  static void sunxi_mmc_dump_errinfo(struct sunxi_mmc_host *host)
-@@ -717,6 +724,8 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
+@@ -719,6 +726,8 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  	return ret;
  }
  
@@ -87,7 +91,7 @@ index 62d50fb58677..99b6158bcfaf 100644
  static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
  {
  	struct sunxi_mmc_host *host = dev_id;
-@@ -742,7 +751,22 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
+@@ -744,7 +753,22 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
  	 * Additionally we have wait states within this function
  	 * so having it in a lock is a very bad idea.
  	 */
@@ -111,7 +115,7 @@ index 62d50fb58677..99b6158bcfaf 100644
  
  	spin_lock_irqsave(&host->lock, iflags);
  	host->manual_stop_mrq = NULL;
-@@ -1034,6 +1058,26 @@ static void sunxi_mmc_set_clk(struct sunxi_mmc_host *host, struct mmc_ios *ios)
+@@ -1036,6 +1060,26 @@ static void sunxi_mmc_set_clk(struct sunxi_mmc_host *host, struct mmc_ios *ios)
  	/* Android code had a usleep_range(50000, 55000); here */
  }
  
@@ -138,7 +142,7 @@ index 62d50fb58677..99b6158bcfaf 100644
  static void sunxi_mmc_card_power(struct sunxi_mmc_host *host,
  				 struct mmc_ios *ios)
  {
-@@ -1778,14 +1822,12 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
+@@ -1780,14 +1824,12 @@ static int sunxi_mmc_runtime_resume(struct device *dev)
  	if (ret)
  		return ret;
  

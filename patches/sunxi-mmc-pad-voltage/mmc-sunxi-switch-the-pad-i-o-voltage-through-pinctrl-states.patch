@@ -24,7 +24,7 @@ Assisted-by: LLM
  1 file changed, 33 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 525489632e96..a962b6e5e9cd 100644
+index 5b395b58b008..fee97c33ee4a 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -30,6 +30,7 @@
@@ -47,7 +47,7 @@ index 525489632e96..a962b6e5e9cd 100644
  	/* timings */
  	bool		use_new_timings;
  
-@@ -1624,6 +1630,7 @@ static void sunxi_mmc_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
+@@ -1626,6 +1632,7 @@ static void sunxi_mmc_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
  
  static int sunxi_mmc_volt_switch(struct mmc_host *mmc, struct mmc_ios *ios)
  {
@@ -55,7 +55,7 @@ index 525489632e96..a962b6e5e9cd 100644
  	int ret;
  
  	/* vqmmc regulator is available */
-@@ -1632,6 +1639,20 @@ static int sunxi_mmc_volt_switch(struct mmc_host *mmc, struct mmc_ios *ios)
+@@ -1634,6 +1641,20 @@ static int sunxi_mmc_volt_switch(struct mmc_host *mmc, struct mmc_ios *ios)
  		return ret < 0 ? ret : 0;
  	}
  
@@ -76,7 +76,7 @@ index 525489632e96..a962b6e5e9cd 100644
  	/* no vqmmc regulator, assume fixed regulator at 3/3.3V */
  	if (mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330)
  		return 0;
-@@ -2162,6 +2183,18 @@ static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
+@@ -2164,6 +2185,18 @@ static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
  	if (ret)
  		return ret;
  

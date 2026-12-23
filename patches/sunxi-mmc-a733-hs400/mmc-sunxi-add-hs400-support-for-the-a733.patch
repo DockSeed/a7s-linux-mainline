@@ -22,7 +22,7 @@ Assisted-by: LLM
  1 file changed, 59 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index a636d065cd0e..27166e10b999 100644
+index 2289d2b4ce15..e1d2f00af3c4 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -68,6 +68,7 @@
@@ -81,7 +81,7 @@ index a636d065cd0e..27166e10b999 100644
  };
  
  static int sunxi_mmc_reset_host(struct sunxi_mmc_host *host)
-@@ -805,6 +826,36 @@ static int sunxi_mmc_clk_set_phase(struct sunxi_mmc_host *host,
+@@ -807,6 +828,36 @@ static int sunxi_mmc_clk_set_phase(struct sunxi_mmc_host *host,
  	return 0;
  }
  
@@ -118,7 +118,7 @@ index a636d065cd0e..27166e10b999 100644
  static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  				  struct mmc_ios *ios)
  {
-@@ -896,13 +947,8 @@ static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
+@@ -898,13 +949,8 @@ static int sunxi_mmc_clk_set_rate(struct sunxi_mmc_host *host,
  	if (ret)
  		return ret;
  
@@ -134,7 +134,7 @@ index a636d065cd0e..27166e10b999 100644
  
  	ret = sunxi_mmc_oclk_onoff(host, 1);
  	if (ret)
-@@ -1303,6 +1349,8 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -1305,6 +1351,8 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.fifoth = 0x300f00f0,
  	.can_auto_cmd23 = true,
  	.thld_fifo_bytes = 1024,
@@ -143,7 +143,7 @@ index a636d065cd0e..27166e10b999 100644
  };
  
  static const struct of_device_id sunxi_mmc_of_match[] = {
-@@ -1573,8 +1621,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1575,8 +1623,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  		mmc->caps2 &= ~MMC_CAP2_HS200;
  	}
  

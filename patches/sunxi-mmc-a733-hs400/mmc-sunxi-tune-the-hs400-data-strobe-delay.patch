@@ -21,10 +21,10 @@ Assisted-by: LLM
  1 file changed, 51 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 27166e10b999..267b56e5b0eb 100644
+index e1d2f00af3c4..e562110bb09d 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1240,6 +1240,56 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
+@@ -1242,6 +1242,56 @@ static int sunxi_mmc_card_busy(struct mmc_host *mmc)
  	return !!(mmc_readl(host, REG_STAS) & SDXC_CARD_DATA_BUSY);
  }
  
@@ -81,7 +81,7 @@ index 27166e10b999..267b56e5b0eb 100644
  static const struct mmc_host_ops sunxi_mmc_ops = {
  	.request	 = sunxi_mmc_request,
  	.set_ios	 = sunxi_mmc_set_ios,
-@@ -1249,6 +1299,7 @@ static const struct mmc_host_ops sunxi_mmc_ops = {
+@@ -1251,6 +1301,7 @@ static const struct mmc_host_ops sunxi_mmc_ops = {
  	.start_signal_voltage_switch = sunxi_mmc_volt_switch,
  	.card_hw_reset	 = sunxi_mmc_hw_reset,
  	.card_busy	 = sunxi_mmc_card_busy,
