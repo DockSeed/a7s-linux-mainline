@@ -50,7 +50,7 @@ index 77be8bdc8307..01f808e1d1c2 100644
  	  Choose this option if you have an Allwinner A733 SoC and want to
  	  use its DisplayPort transmitter, on a DisplayPort connector or on
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
-index 187347e3d79f..64be5dde4f64 100644
+index bf215a03943c..5d83f4518f99 100644
 --- a/drivers/gpu/drm/sun4i/sun60i_dp.c
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -46,6 +46,9 @@

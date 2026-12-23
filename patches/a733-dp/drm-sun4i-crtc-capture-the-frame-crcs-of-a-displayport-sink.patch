@@ -164,7 +164,7 @@ index ed7aa7ce4b9c..75dc403de970 100644
  
  static inline struct sun4i_crtc *drm_crtc_to_sun4i_crtc(struct drm_crtc *crtc)
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
-index 06aeeb0a2bf3..152ef573d4d0 100644
+index d6c4fe944bd9..a4d0f95e98cb 100644
 --- a/drivers/gpu/drm/sun4i/sun60i_dp.c
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -46,6 +46,8 @@

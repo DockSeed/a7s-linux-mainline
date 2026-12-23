@@ -20,9 +20,10 @@ the latched reply bits, cleared before each request. The AUX divider is
 the bus clock in MHz, and the AUX PHY is powered while a sink is
 reported, or for the one request that looks for it. Modes must fit the
 link at 8 bits per component. Pixel clocks above 300 MHz are refused:
-this pipe has carried 297 MHz, 3840x1080 at 60 Hz; that is a tested
-value, not a limit of the hardware. Whether the TCON can make the pixel
-clock of a mode is checked by its CRTC.
+this pipe has carried 297 MHz, 3840x2160 at 30 Hz here and 3840x1080 at
+60 Hz on a Radxa Cubie A7Z; that is a tested value, not a limit of the
+hardware. Whether the TCON can make the pixel clock of a mode is checked
+by its CRTC.
 
 Seen on the Radxa Cubie A7S: with the monitor already plugged in when the
 driver binds, the connector stayed disconnected and no mode was found.
@@ -51,7 +52,8 @@ Tested on Radxa Cubie A7S: booted on one board; the sink's capabilities
 and EDID were read, the mode list stayed the same over repeated forced
 detects running alongside the picture, and the link came up with
 enhanced framing; after an s2idle cycle the link came back and the sink
-saw the same picture as before.
+saw the same picture as before. A television showed a steady picture in
+3840x2160 at 30 Hz over four lanes.
 
 Assisted-by: LLM
 ---
@@ -98,7 +100,7 @@ index fea64b1d0a74..4c4462fc0c04 100644
 +obj-$(CONFIG_DRM_SUN60I_DP)	+= sun60i_dp.o
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
 new file mode 100644
-index 000000000000..4dca05f3bbf7
+index 000000000000..c9e404d97464
 --- /dev/null
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -0,0 +1,747 @@
