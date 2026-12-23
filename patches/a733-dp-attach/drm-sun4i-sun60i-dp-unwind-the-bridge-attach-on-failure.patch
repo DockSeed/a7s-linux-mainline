@@ -31,7 +31,7 @@ Assisted-by: LLM
  1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
-index 152ef573d4d0..c548d8032ad0 100644
+index a4d0f95e98cb..f35f538ecaaf 100644
 --- a/drivers/gpu/drm/sun4i/sun60i_dp.c
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -978,13 +978,24 @@ static int sun60i_dp_bridge_attach(struct drm_bridge *bridge,

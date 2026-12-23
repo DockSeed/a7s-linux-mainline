@@ -19,7 +19,7 @@ Assisted-by: LLM
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
-index c548d8032ad0..187347e3d79f 100644
+index f35f538ecaaf..bf215a03943c 100644
 --- a/drivers/gpu/drm/sun4i/sun60i_dp.c
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -354,12 +354,16 @@ static int sun60i_dp_read_caps(struct sun60i_dp *dp)

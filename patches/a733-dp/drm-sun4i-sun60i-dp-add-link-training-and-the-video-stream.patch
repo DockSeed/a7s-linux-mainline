@@ -51,7 +51,7 @@ Assisted-by: LLM
  1 file changed, 599 insertions(+)
 
 diff --git a/drivers/gpu/drm/sun4i/sun60i_dp.c b/drivers/gpu/drm/sun4i/sun60i_dp.c
-index 4dca05f3bbf7..06aeeb0a2bf3 100644
+index c9e404d97464..d6c4fe944bd9 100644
 --- a/drivers/gpu/drm/sun4i/sun60i_dp.c
 +++ b/drivers/gpu/drm/sun4i/sun60i_dp.c
 @@ -188,6 +188,13 @@ struct sun60i_dp {
