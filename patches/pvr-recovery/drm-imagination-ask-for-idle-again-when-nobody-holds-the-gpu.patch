@@ -26,10 +26,10 @@ Assisted-by: LLM
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index 75058f774c73..f9707e351572 100644
+index 0157a708b40f..9a317345c93c 100644
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -242,8 +242,16 @@ pvr_watchdog_worker(struct work_struct *work)
+@@ -243,8 +243,16 @@ pvr_watchdog_worker(struct work_struct *work)
  	if (pvr_dev->lost)
  		return;
  

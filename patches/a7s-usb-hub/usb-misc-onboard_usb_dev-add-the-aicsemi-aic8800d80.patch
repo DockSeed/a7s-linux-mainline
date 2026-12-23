@@ -29,7 +29,7 @@ Assisted-by: LLM
  2 files changed, 12 insertions(+)
 
 diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index 11508ed4df25..87ab8283366b 100644
+index e226e63146e8..95f077771645 100644
 --- a/drivers/usb/misc/onboard_usb_dev.c
 +++ b/drivers/usb/misc/onboard_usb_dev.c
 @@ -564,6 +564,7 @@ static struct platform_driver onboard_dev_driver = {
@@ -50,7 +50,7 @@ index 11508ed4df25..87ab8283366b 100644
  	{ USB_DEVICE(VENDOR_ID_CORECHIPS, 0x6241) }, /* SL6341 2.0 HUB */
  	{ USB_DEVICE(VENDOR_ID_CORECHIPS, 0x6341) }, /* SL6341 3.0 HUB */
 diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
-index 3523f8f8a149..28be353f1130 100644
+index e425a94e1175..0d147b85a781 100644
 --- a/drivers/usb/misc/onboard_usb_dev.h
 +++ b/drivers/usb/misc/onboard_usb_dev.h
 @@ -127,6 +127,14 @@ static const struct onboard_dev_pdata wch_ch334_data = {
@@ -68,7 +68,7 @@ index 3523f8f8a149..28be353f1130 100644
  static const struct onboard_dev_pdata xmos_xvf3500_data = {
  	.reset_us = 1,
  	.num_supplies = 2,
-@@ -170,6 +178,7 @@ static const struct of_device_id onboard_dev_match[] = {
+@@ -171,6 +179,7 @@ static const struct of_device_id onboard_dev_match[] = {
  	{ .compatible = "usb3431,6241", .data = &corechips_sl6341_data, },
  	{ .compatible = "usb3431,6341", .data = &corechips_sl6341_data, },
  	{ .compatible = "usb5986,1198", .data = &bison_intcamera_data, },

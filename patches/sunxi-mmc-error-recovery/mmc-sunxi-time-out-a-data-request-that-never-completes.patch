@@ -38,7 +38,7 @@ Assisted-by: LLM
  1 file changed, 123 insertions(+)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 99b6158bcfaf..b97c68950002 100644
+index 31f591740350..13d062ae27e2 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -36,6 +36,7 @@
@@ -73,7 +73,7 @@ index 99b6158bcfaf..b97c68950002 100644
  	/* vqmmc */
  	bool		vqmmc_enabled;
  
-@@ -604,6 +615,7 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
+@@ -606,6 +617,7 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
  
  	mmc_writel(host, REG_IMASK, host->sdio_imask);
  	mmc_writel(host, REG_IDIE, 0);
@@ -81,7 +81,7 @@ index 99b6158bcfaf..b97c68950002 100644
  
  	if ((host->int_sum & SDXC_INTERRUPT_ERROR_BIT) || host->idma_err) {
  		sunxi_mmc_dump_errinfo(host);
-@@ -777,6 +789,74 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
+@@ -779,6 +791,74 @@ static irqreturn_t sunxi_mmc_handle_manual_stop(int irq, void *dev_id)
  	return IRQ_HANDLED;
  }
  
@@ -156,7 +156,7 @@ index 99b6158bcfaf..b97c68950002 100644
  static int sunxi_mmc_oclk_onoff(struct sunxi_mmc_host *host, u32 oclk_en)
  {
  	unsigned long expire = jiffies + msecs_to_jiffies(750);
-@@ -1213,6 +1293,37 @@ static void sunxi_mmc_set_card_threshold(struct sunxi_mmc_host *host,
+@@ -1215,6 +1295,37 @@ static void sunxi_mmc_set_card_threshold(struct sunxi_mmc_host *host,
  	mmc_writel(host, REG_THLD, rval);
  }
  
@@ -194,7 +194,7 @@ index 99b6158bcfaf..b97c68950002 100644
  static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  {
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
-@@ -1311,6 +1422,16 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1313,6 +1424,16 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  
  	host->mrq = mrq;
  	host->wait_dma = wait_dma;
@@ -211,7 +211,7 @@ index 99b6158bcfaf..b97c68950002 100644
  	mmc_writel(host, REG_IMASK, host->sdio_imask | imask);
  	mmc_writel(host, REG_CARG, cmd->arg);
  	mmc_writel(host, REG_CMDR, cmd_val);
-@@ -1675,6 +1796,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1677,6 +1798,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	host->dev = &pdev->dev;
  	host->mmc = mmc;
  	spin_lock_init(&host->lock);
@@ -219,7 +219,7 @@ index 99b6158bcfaf..b97c68950002 100644
  
  	ret = sunxi_mmc_resource_request(host, pdev);
  	if (ret)
-@@ -1804,6 +1926,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
+@@ -1806,6 +1928,7 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
  	struct sunxi_mmc_host *host = mmc_priv(mmc);
  
  	mmc_remove_host(mmc);

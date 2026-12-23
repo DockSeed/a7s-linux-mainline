@@ -30,7 +30,7 @@ Assisted-by: LLM
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 01d1ed7fca1e..edde98a811f6 100644
+index f398d552ffd4..6c780cbfac29 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -379,6 +379,9 @@ struct sunxi_mmc_cfg {
@@ -43,7 +43,7 @@ index 01d1ed7fca1e..edde98a811f6 100644
  };
  
  struct sunxi_mmc_host {
-@@ -2161,6 +2164,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
+@@ -2163,6 +2166,7 @@ static const struct sunxi_mmc_cfg sun60i_a733_cfg = {
  	.needs_a12a_init = true,
  	.can_wait_busy = true,
  	.can_hsq = true,
@@ -51,7 +51,7 @@ index 01d1ed7fca1e..edde98a811f6 100644
  };
  
  /* SMHC2 and SMHC3: eMMC, 8 bit, HS400 */
-@@ -2440,9 +2444,12 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -2442,9 +2446,12 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	 * use HS DDR mode for their eMMC chips.
  	 *
  	 * We still enable HS DDR modes for all the other controller

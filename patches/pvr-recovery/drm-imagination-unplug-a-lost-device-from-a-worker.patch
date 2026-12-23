@@ -59,7 +59,7 @@ index 5c965ef0274f..a5b0c970dca5 100644
  	pvr_watchdog_fini(pvr_dev);
  	pvr_queue_device_fini(pvr_dev);
 diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index eb4b6ecdf4f4..d70dd165eb17 100644
+index c7c160913d7c..6a5587a0cd29 100644
 --- a/drivers/gpu/drm/imagination/pvr_power.c
 +++ b/drivers/gpu/drm/imagination/pvr_power.c
 @@ -29,18 +29,33 @@
@@ -97,7 +97,7 @@ index eb4b6ecdf4f4..d70dd165eb17 100644
  	}
  }
  
-@@ -250,6 +265,7 @@ int
+@@ -251,6 +266,7 @@ int
  pvr_watchdog_init(struct pvr_device *pvr_dev)
  {
  	INIT_DELAYED_WORK(&pvr_dev->watchdog.work, pvr_watchdog_worker);
@@ -105,7 +105,7 @@ index eb4b6ecdf4f4..d70dd165eb17 100644
  
  	return 0;
  }
-@@ -616,6 +632,7 @@ void
+@@ -617,6 +633,7 @@ void
  pvr_watchdog_fini(struct pvr_device *pvr_dev)
  {
  	cancel_delayed_work_sync(&pvr_dev->watchdog.work);

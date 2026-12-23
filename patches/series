@@ -504,7 +504,7 @@ axp318-pek/mfd-axp20x-add-the-power-key-cell-to-the-axp318w.patch
 axp318-pek/arm64-defconfig-enable-the-x-powers-pmic-power-key-driver.patch
 # A7S: VCC5V0_SYS and LDO2V5-INPUT as the inputs of the VBUS switches and the PMIC -- ours, not posted
 a7s-5v-sys/arm64-dts-allwinner-a733-cubie-a7s-describe-the-pmic-input-supplies.patch
-# net: stmmac: dwmac4: RBUE out of the default channel interrupt mask (MAC IRQ storm on a dry RX ring) -- ours, not posted
+# net: stmmac: dwmac4: RBUE out of the default channel interrupt mask (it raises needless MAC IRQs on a dry RX ring) -- ours, not posted
 stmmac-rbue/net-stmmac-dwmac4-disable-rbue-in-the-default-channel-interrupt-mask.patch
 # A733 USB0 MUSB as a USB gadget on the Cubie A7S Type-C port J16 (peripheral
 # only) -- ours, not posted (needs a733-usb2 for the usbphy node)
@@ -597,9 +597,6 @@ a733-ramoops-a7s/arm64-defconfig-enable-the-pstore-console-record.patch
 # posted
 a733-ir/dt-bindings-media-allwinner-sun4i-a10-ir-add-the-a733-compatible.patch
 a733-ir/arm64-dts-allwinner-a733-add-the-s_ir_rx-controller.patch
-# gpiolib: a gpio-hog takes its line from the controller's of_xlate() again
-# -- ours, not posted (regression of d1d564ec4992, three-cell controllers)
-gpiolib-hog/gpiolib-take-a-hog-s-line-from-the-controller-s-of_xlate.patch
 # Cubie A7S remaining pin bank supplies: PE, PF, PJ, PK, PM and BLDO1 --
 # ours, not posted (needs a733-a7s-bank-supplies)
 a733-a7s-bank-supplies-2/arm64-dts-allwinner-a733-cubie-a7s-add-the-remaining-pin-bank-supplies.patch
@@ -757,3 +754,7 @@ a733-ccu-audio-rates/clk-sunxi-ng-a733-add-a-pll_audio0-point-for-32-khz-and-192
 # module clock off -- ours, not posted
 sun4i-i2s-clk-rate/asoc-sun4i-i2s-pick-a-module-clock-rate-the-dividers-can-reach.patch
 sun4i-i2s-clk-rate/asoc-sun4i-i2s-set-the-module-clock-rate-with-the-module-clock-off.patch
+
+# mmc: sunxi: the response of the automatic CMD12 on the A733 -- ours,
+# not posted (needs a733-emmc-compatible)
+sunxi-mmc-stop-response/mmc-sunxi-read-the-response-of-the-automatic-cmd12-on-the-a733.patch

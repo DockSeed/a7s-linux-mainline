@@ -34,7 +34,7 @@ Assisted-by: LLM
  1 file changed, 92 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 8fefd94c2486..9182415d6036 100644
+index 963ee23fe8db..1f561e3328fc 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
 @@ -125,6 +125,8 @@
@@ -83,7 +83,7 @@ index 8fefd94c2486..9182415d6036 100644
  
  	mmc_writel(host, REG_CARG, arg);
  	mmc_writel(host, REG_CMDR, cmd_val);
-@@ -761,6 +774,20 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
+@@ -763,6 +776,20 @@ static irqreturn_t sunxi_mmc_finalize_request(struct sunxi_mmc_host *host)
   * stays the DAT0 level, so it holds whatever order the controller raises
   * the done and the busy-clear interrupts in.
   */
@@ -104,7 +104,7 @@ index 8fefd94c2486..9182415d6036 100644
  static bool sunxi_mmc_wants_busy_wait(struct sunxi_mmc_host *host,
  				      struct mmc_request *mrq)
  {
-@@ -868,7 +895,7 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
+@@ -870,7 +897,7 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
  	unsigned long iflags;
  	irqreturn_t ret;
  	bool busy, expired;
@@ -113,7 +113,7 @@ index 8fefd94c2486..9182415d6036 100644
  
  	spin_lock_irqsave(&host->lock, iflags);
  	if (!host->busy_wait) {
-@@ -917,13 +944,19 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
+@@ -919,13 +946,19 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
  	 * busy-clear interrupt, neither handled nor pending: the interrupt
  	 * does not work as described. Say so.
  	 */
@@ -136,7 +136,7 @@ index 8fefd94c2486..9182415d6036 100644
  
  	mrq = sunxi_mmc_end_busy_wait(host, busy, "DAT0 poll");
  	spin_unlock_irqrestore(&host->lock, iflags);
-@@ -932,9 +965,13 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
+@@ -934,9 +967,13 @@ static void sunxi_mmc_busy_work(struct work_struct *work)
  }
  
  /*
@@ -153,7 +153,7 @@ index 8fefd94c2486..9182415d6036 100644
   */
  static void sunxi_mmc_done_work(struct work_struct *work)
  {
-@@ -954,12 +991,19 @@ static void sunxi_mmc_done_work(struct work_struct *work)
+@@ -956,12 +993,19 @@ static void sunxi_mmc_done_work(struct work_struct *work)
  		return;
  	}
  
@@ -179,7 +179,7 @@ index 8fefd94c2486..9182415d6036 100644
  	ret = sunxi_mmc_finalize_request(host);
  	spin_unlock_irqrestore(&host->lock, iflags);
  
-@@ -970,6 +1014,7 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
+@@ -972,6 +1016,7 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  {
  	struct sunxi_mmc_host *host = dev_id;
  	struct mmc_request *mrq, *busy_mrq = NULL;
@@ -187,7 +187,7 @@ index 8fefd94c2486..9182415d6036 100644
  	u32 msk_int, idma_int;
  	bool finalize = false;
  	bool end_busy = false;
-@@ -1009,14 +1054,20 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
+@@ -1011,14 +1056,20 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  			 host->idma_err)
  			finalize = true;
  		else if (host->busy_wait) {
@@ -212,7 +212,7 @@ index 8fefd94c2486..9182415d6036 100644
  			}
  		} else if ((host->int_sum & SDXC_INTERRUPT_DONE_BIT) &&
  			   !host->wait_dma) {
-@@ -1043,8 +1094,7 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
+@@ -1045,8 +1096,7 @@ static irqreturn_t sunxi_mmc_irq(int irq, void *dev_id)
  	if (finalize)
  		ret = sunxi_mmc_finalize_request(host);
  	else if (end_busy)
@@ -222,7 +222,7 @@ index 8fefd94c2486..9182415d6036 100644
  
  	spin_unlock(&host->lock);
  
-@@ -1713,6 +1763,12 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1715,6 +1765,12 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  		imask |= SDXC_COMMAND_DONE;
  	}
  
@@ -235,7 +235,7 @@ index 8fefd94c2486..9182415d6036 100644
  	dev_dbg(mmc_dev(mmc), "cmd %d(%08x) arg %x ie 0x%08x len %d\n",
  		cmd_val & 0x3f, cmd_val, cmd->arg, imask,
  		mrq->data ? mrq->data->blksz * mrq->data->blocks : 0);
-@@ -1751,16 +1807,28 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+@@ -1753,16 +1809,28 @@ static void sunxi_mmc_request(struct mmc_host *mmc, struct mmc_request *mrq)
  	}
  
  	/*

@@ -23,20 +23,22 @@ Checks, all findings collected (no fail-fast):
      one directory per upstream series, and the patches of a series follow
      each other
   b) every listed patch: a git format-patch file; tag rules of CONTRIBUTING.md
-     for our own patches and for patches from other authors (their own
-     Assisted-by in any upstream form; ours, after the "[ adapted" note,
-     as 'LLM [tool...]', only on older patches: new ones carry none)
+     for our own patches, for patches from upstream (their own Assisted-by
+     in any upstream form; ours, after the "[ adapted" note, as 'LLM
+     [tool...]', only on older patches: new ones carry none) and for
+     contributed patches: by another author, with no lore link in the
+     comment above their series
   c) kernel series: applies with git am to the pristine tarball, in order, and
      every stored file is byte for byte what the canonical format-patch
      command exports from the applied commit
-  d) checkpatch --strict on our own kernel patches: ERROR fails, WARNING fails
-     unless its type is in scripts/checkpatch-allowed-warnings, CHECK is a
-     notice. Each patch is checked against the tree with the patches before
+  d) checkpatch --strict on our own and contributed patches: ERROR fails,
+     WARNING fails unless its type is in scripts/checkpatch-allowed-warnings,
+     CHECK is a notice. Each patch is checked against the tree with the patches before
      it applied, as upstream checks a patch against its base: it sees the
      bindings an earlier series adds. checkpatch.pl and its data files are
      the pristine tarball's, copied before any patch is applied; it does not
      run while the series has changed a script it would run from the tree.
-  e) upstream commits our own patches name (Fixes: and 'commit <id>
+  e) upstream commits these patches name (Fixes: and 'commit <id>
      ("<subject>")'): the tree has no git history, so checkpatch reports
      each id as UNKNOWN_COMMIT_ID and cannot compare the subject. Every
      such id is looked up in torvalds/linux on git.kernel.org instead; it
@@ -95,7 +97,7 @@ KNOWN_TAGS = {t.lower(): t for t in [
 OWN_FORBIDDEN = ["Signed-off-by", "Co-developed-by", "Tested-by"]
 NO_AI_TAGS = ["Signed-off-by", "Co-developed-by", "Reviewed-by", "Tested-by",
               "Co-Authored-By"]
-AI_NAME = re.compile(r"claude|anthropic", re.I)
+AI_NAME = re.compile(r"claude|anthropic|copilot|chatgpt|openai|codex", re.I)
 # Ours, on older patches: "LLM [tool...]", as mainline wrote it. Patches by
 # other authors keep whatever form upstream used (e.g. "Assisted-by: LLM
 # coccinelle"); ours on such a patch is the last Assisted-by, after the
@@ -105,6 +107,11 @@ UPSTREAM_ASSISTED_RE = re.compile(r"^Assisted-by: \S+( \S+)*$")
 # The earlier form, "Claude:MODEL [tool...]", is a finding.
 OLD_ASSISTED_RE = re.compile(r"^Assisted-by: Claude:\S+( \S+)*$", re.I)
 TESTED_ON = "Tested on Radxa Cubie A7S: "
+# A contributor names the board the patch ran on.
+CONTRIBUTED_TESTED_RE = re.compile(r"^Tested on Radxa Cubie \w[^:]*: \S")
+CONTRIBUTED_FORBIDDEN = ["Assisted-by", "Co-developed-by", "Tested-by",
+                         "Reviewed-by"]
+LORE_LINK = "https://lore.kernel.org/"
 # A test instrument: "[PATCH] TEST ONLY: ..." (never in the series).
 TEST_SUBJECT_RE = re.compile(r"^(\[PATCH[^\]]*\]\s*)?TEST[ -]ONLY\b", re.I)
 FROM_LINE_RE = re.compile(r"^From [0-9a-f]{40} Mon Sep 17 00:00:00 2001$")
@@ -155,6 +162,8 @@ MARKER = "patch-check-tarball"   # in .git of a --workdir tree
 findings = []
 # Our own patches that still carry Assisted-by: tolerated, reported once.
 tagged_own = []
+# Patches whose series comment has a lore link: posted upstream.
+posted = set()
 
 
 class Broken(Exception):
@@ -205,7 +214,11 @@ def read_series(repo, series=SERIES, base=None, optional=False):
 
     entries, seen = [], {}
     done, current = {}, None   # series directory -> its first line; the one in progress
+    comment, in_comment = "", False   # above the current entries
     for n, raw in enumerate(lines, 1):
+        if raw.startswith("#"):
+            comment = (comment if in_comment else "") + raw + "\n"
+        in_comment = raw.startswith("#")
         e = re.sub(r"\s*#.*", "", raw).strip()   # as build.sh reads it
         if not e:
             continue
@@ -238,6 +251,8 @@ def read_series(repo, series=SERIES, base=None, optional=False):
                 done[m.group(1)] = n
             current = m.group(1)
         entries.append(os.path.join(base, e))
+        if LORE_LINK in comment:
+            posted.add(entries[-1])
 
     listed = {os.path.join(base, e) for e in seen}
     for dirpath, _, files in os.walk(os.path.join(repo, base)):
@@ -295,6 +310,7 @@ def parse_patch(path, rel):
 
     message = lines[i + 1:sep]
     own = headers.get("from") == OWN_FROM
+    contributed = False
     if TEST_SUBJECT_RE.match(headers.get("subject", "")):
         finding(rel, "a TEST ONLY patch in the series")
 
@@ -337,8 +353,18 @@ def parse_patch(path, rel):
             finding(rel, f"our own patch has no '{TESTED_ON}<what was run "
                     "and observed>' line")
     else:
-        if not count("Signed-off-by"):
-            finding(rel, "patch by another author without Signed-off-by")
+        contributed = rel not in posted
+        if not contributed and not count("Signed-off-by"):
+            finding(rel, "patch from upstream without Signed-off-by")
+        if contributed:
+            if not any(CONTRIBUTED_TESTED_RE.match(l) for l in message):
+                finding(rel, "a contributed patch (no lore link in its series "
+                        "comment) has no 'Tested on Radxa Cubie <board>: "
+                        "<what was run and seen>' line")
+            for t in CONTRIBUTED_FORBIDDEN:
+                if count(t):
+                    finding(rel, f"a contributed patch carries {t} (see "
+                            "CONTRIBUTING.md)")
         for l in assisted:
             if not UPSTREAM_ASSISTED_RE.match(l):
                 finding(rel, f"Assisted-by is not 'NAME [tool...]': {l}")
@@ -362,7 +388,7 @@ def parse_patch(path, rel):
                 finding(rel, f"cannot read the paths of: {l}")
                 continue
             paths.append((m.group(1), m.group(2)))
-    return own, paths
+    return own or contributed, paths
 
 
 # --- c) and d) pristine tree -------------------------------------------------
@@ -638,7 +664,7 @@ def verify_commits(repo, own, unknown):
             if subject != commit[1]:
                 finding(rel, f"commit {cid} is (\"{commit[1]}\") upstream, "
                         f"not (\"{subject}\")")
-    print(f"upstream commits: {len(found)} named by our patches, looked up in "
+    print(f"upstream commits: {len(found)} named by these patches, looked up in "
           f"{UPSTREAM_NAME}")
 
 
@@ -673,7 +699,7 @@ def run(args):
                           allowed, scratch, script, unknown)
         verify_commits(repo, own_kernel, unknown)
         print(f"kernel series: {len(kernel)} patch(es), "
-              f"{len(own_kernel)} of them ours (checkpatch)")
+              f"{len(own_kernel)} of them ours or contributed (checkpatch)")
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
