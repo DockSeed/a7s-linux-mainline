@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: DockSeed <dockseed@proton.me>
+Date: Wed, 18 Nov 2026 16:25:26 +0000
+Subject: [PATCH] phy: sun4i-usb: Use INCR16 instead of INCR8 bursts on the
+ A733
+
+The PHY driver sets INCR8 (bit 10) in the HCI interface register, at
+offset 0x800 of each USB 2.0 host, for every SoC. On the A733 the
+register then reads 0x701. On the Radxa Cubie A7S with Linux 6.18 an
+AIC8800 WLAN on USB1 stopped with that within 20 to 40 s, once a second
+bus master loaded the memory: the interrupts of the EHCI controller
+stopped while it kept running.
+
+Add a flag that sets INCR16 (bit 11) instead, as the vendor kernel does
+for this SoC, and set it for the A733. INCR8 is then also cleared, in
+case an earlier stage has left it set. Other SoCs are unchanged.
+
+USB0 gets the same value, as in the vendor kernel; only USB1 was
+measured. The vendor kernel also sets bit 15 of this register; that is
+left out.
+
+Seen on the Radxa Cubie A7S with the same change on Linux 6.18: under
+load 0x701 failed in 5 of 5 runs, 0xb01 passed 3 of 3 runs of 300 s.
+
+Tested on Radxa Cubie A7Z: on Linux 7.3.8 the register of USB1 reads
+0xb01 instead of 0x701. Wi-Fi scans for 330 s, while the GPU drew at 60 Hz
+and a CPU core wrote 3400 MiB/s to memory, passed in 2 of 2 runs with the
+change, but also in 2 of 2 without it: the failure was not reproduced
+there.
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index b265674644da..5b6b7b871bd5 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -46,6 +46,7 @@
+ 
+ #define OTGCTL_ROUTE_MUSB		BIT(0)
+ 
++#define SUNXI_AHB_INCR16_EN		BIT(11)
+ #define SUNXI_AHB_ICHR8_EN		BIT(10)
+ #define SUNXI_AHB_INCR4_BURST_EN	BIT(9)
+ #define SUNXI_AHB_INCRX_ALIGN_EN	BIT(8)
+@@ -107,6 +108,7 @@ struct sun4i_usb_phy_cfg {
+ 	bool siddq_in_base;
+ 	bool phyctl_in_reset;
+ 	bool poll_vbusen;
++	bool ahb_incr16;
+ 	int missing_phys;
+ };
+ 
+@@ -230,13 +232,20 @@ static void sun4i_usb_phy_write(struct sun4i_usb_phy *phy, u32 addr, u32 data,
+ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
+ {
+ 	struct sun4i_usb_phy_data *phy_data = to_sun4i_usb_phy_data(phy);
+-	u32 bits, reg_value;
++	u32 bits, stale = 0, reg_value;
+ 
+ 	if (!phy->pmu)
+ 		return;
+ 
+-	bits = SUNXI_AHB_ICHR8_EN | SUNXI_AHB_INCR4_BURST_EN |
+-		SUNXI_AHB_INCRX_ALIGN_EN | SUNXI_ULPI_BYPASS_EN;
++	bits = SUNXI_AHB_INCR4_BURST_EN | SUNXI_AHB_INCRX_ALIGN_EN |
++		SUNXI_ULPI_BYPASS_EN;
++	if (phy_data->cfg->ahb_incr16) {
++		bits |= SUNXI_AHB_INCR16_EN;
++		/* INCR8 left set by an earlier stage would break the host */
++		stale = SUNXI_AHB_ICHR8_EN;
++	} else {
++		bits |= SUNXI_AHB_ICHR8_EN;
++	}
+ 
+ 	/* A83T USB2 is HSIC */
+ 	if (phy_data->cfg->hsic_index &&
+@@ -247,7 +256,7 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
+ 	reg_value = readl(phy->pmu);
+ 
+ 	if (enable)
+-		reg_value |= bits;
++		reg_value = (reg_value & ~stale) | bits;
+ 	else
+ 		reg_value &= ~bits;
+ 
+@@ -1015,6 +1024,7 @@ static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
+ 	.phy0_dual_route = true,
+ 	.siddq_in_base = true,
+ 	.phyctl_in_reset = true,
++	.ahb_incr16 = true,
+ };
+ 
+ static const struct sun4i_usb_phy_cfg sun50i_a64_cfg = {
