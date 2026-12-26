@@ -758,3 +758,7 @@ sun4i-i2s-clk-rate/asoc-sun4i-i2s-set-the-module-clock-rate-with-the-module-cloc
 # mmc: sunxi: the response of the automatic CMD12 on the A733 -- ours,
 # not posted (needs a733-emmc-compatible)
 sunxi-mmc-stop-response/mmc-sunxi-read-the-response-of-the-automatic-cmd12-on-the-a733.patch
+
+# phy: sun4i-usb: the USB 2.0 hosts of the A733 use INCR16 instead of INCR8
+# bursts -- contributed, not posted (needs a733-usb0-gadget)
+a733-usb-incr16/phy-sun4i-usb-use-incr16-instead-of-incr8-bursts-on-the-a733.patch
