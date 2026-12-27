@@ -13,6 +13,30 @@ version of the mainline kernel the recipe builds, as `uname -r` begins
 new kernel version. Pushing such a tag builds it; the text of the draft
 release is the section below with the same name.
 
+## [7.3.10-R2] - 2026-12-27
+
+Release: 7.3.10-R1 with a fix for Wi-Fi that stops under memory load, and
+DisplayPort modes up to 300 MHz.
+
+### Fixed
+
+- USB 2.0 hosts: the controllers now use INCR16 instead of INCR8 bursts, as
+  in a7s-linux-lts and the vendor kernel (`a733-usb-incr16`, contributed by
+  Daniel Olano). Before, the Wi-Fi on USB1 stopped when the CPU and the GPU
+  loaded the memory. Tested on the A7S with 7.3.10: without the fix Wi-Fi
+  stopped about 45 s into the load (1 run), with it 3 of 3 runs of 5 minutes
+  passed. USB0 gets the same setting and was not tested.
+
+### Changed
+
+- DisplayPort: pixel clocks up to 300 MHz are allowed (`a733-dp`,
+  contributed by Daniel Olano). A 4K display can then use 3840x2160 at
+  30 Hz (297 MHz), and may choose it by itself. Tested on the A7S with a TV
+  over 4 lanes at 5.4 Gb/s.
+- README: the project has no binaries in the repository; releases do carry
+  the built kernel.
+- CONTRIBUTING has rules for contributed patches, and AGENTS.md is new.
+
 ## [7.3.10-R1] - 2026-12-23
 
 Release: the recipe of 7.3.8-R1 on Linux 7.3.10, with a fix for errors on the

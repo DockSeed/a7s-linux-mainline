@@ -22,6 +22,11 @@ left out.
 Seen on the Radxa Cubie A7S with the same change on Linux 6.18: under
 load 0x701 failed in 5 of 5 runs, 0xb01 passed 3 of 3 runs of 300 s.
 
+Tested on Radxa Cubie A7S: on Linux 7.3.10, under a Wi-Fi download with
+memory writes from the CPU and a Vulkan load, the unchanged driver (0x701)
+stopped receiving about 45 s into the load, in 1 run. With the change
+(0xb01) 3 of 3 runs of 300 s passed. USB0 was not tested.
+
 Tested on Radxa Cubie A7Z: on Linux 7.3.8 the register of USB1 reads
 0xb01 instead of 0x701. Wi-Fi scans for 330 s, while the GPU drew at 60 Hz
 and a CPU core wrote 3400 MiB/s to memory, passed in 2 of 2 runs with the

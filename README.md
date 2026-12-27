@@ -8,10 +8,10 @@ already runs on the board. It goes together with the boot chain from
 [a733-bootchain](https://github.com/DockSeed/a733-bootchain), which it is
 tested with.
 
-**What it is not:** not a distribution, not a disk image, no binaries,
-no firmware and no boot loader. Not mainline Linux, and not a submission:
-the patches are not posted upstream in this form. Only the Cubie A7S is
-tested. This project is not affiliated with Allwinner or Radxa.
+**What it is not:** not a distribution, not a disk image, no binaries
+in the repository, no firmware and no boot loader. Not mainline Linux, and
+not a submission: the patches are not posted upstream in this form. Only the
+Cubie A7S is tested. This project is not affiliated with Allwinner or Radxa.
 
 ## Build
 
