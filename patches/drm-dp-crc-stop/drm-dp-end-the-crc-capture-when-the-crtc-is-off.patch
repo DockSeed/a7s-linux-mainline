@@ -26,11 +26,13 @@ with the CRC data file of the CRTC open, blanking the framebuffer turned
 the CRTC off, and drm_dp_aux_crc_work() warned "vblank not available"
 from drm_crtc_wait_one_vblank() on every pass.
 
-Not covered: a pass that is already waiting for a vblank when the CRTC
-is turned off keeps waiting. Where the vblank counter does not advance
-at drm_crtc_vblank_off(), as without a hardware counter or timestamps,
-the wait runs into its timeout, which warns once, and the loop ends at
-the next pass. A CRTC that is turned off and on again within one wait is
+A pass that is already waiting for a vblank when the CRTC is turned off
+stops waiting: drm_crtc_wait_one_vblank() returns early since
+commit ae39eae1ee00 ("drm/vblank: Stop drm_crtc_wait_one_vblank() when
+vblank is turned off"). The pass still reads the sink, and the loop ends
+at the next one.
+
+Not covered: a CRTC that is turned off and on again within one pass is
 not noticed, and the capture goes on. A capture that userspace relies on
 after a modeset is set up again by closing the file and opening it.
 
@@ -38,7 +40,8 @@ Tested on Radxa Cubie A7S: booted on one board with a DisplayPort
 monitor; in repeated cycles of blanking the framebuffer with the CRC
 file open, the capture ended with the CRTC, the kernel logged at most
 one vblank timeout warning per cycle and no "vblank not available", and
-closing the file returned at once.
+closing the file returned at once. That was before the commit named
+above; the early return was not measured.
 
 Fixes: 79c1da7c3bf7 ("drm/dp: add helpers for capture of frame CRCs")
 Assisted-by: LLM

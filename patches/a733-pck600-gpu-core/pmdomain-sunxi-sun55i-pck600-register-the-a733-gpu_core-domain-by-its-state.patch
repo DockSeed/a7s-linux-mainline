@@ -33,7 +33,7 @@ Assisted-by: LLM
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/sunxi/sun55i-pck600.c
-index 72b5cb79d358..6784d642360f 100644
+index c87ed0443b87..26b3b7bdd8af 100644
 --- a/drivers/pmdomain/sunxi/sun55i-pck600.c
 +++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
 @@ -241,7 +241,7 @@ static const struct sunxi_pck600_desc sun55i_a523_pck600_desc = {

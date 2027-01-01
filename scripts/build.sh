@@ -59,8 +59,8 @@
 set -euo pipefail
 
 # --- pins: the one place for the kernel version --------------------------
-KERNEL_VERSION="7.3.10"
-KERNEL_SHA256="42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1"
+KERNEL_VERSION="7.3.11"
+KERNEL_SHA256="8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
 # Greg Kroah-Hartman, Linux kernel stable release signing key: it signs the
 # tarballs of mainline and stable releases alike.
 KERNEL_SIGNER_FPR="647F28654894E3BD457199BE38DBBDC86092693E"

@@ -142,11 +142,8 @@ a733-ths/arm64-dts-allwinner-a733-add-the-thermal-sensor-and-zones.patch
 # arm64: lib: clear_user: branch to the loop body, not to its alignment
 # padding -- ours, not posted (generic arm64)
 arm64-clear-user/arm64-lib-clear_user-branch-to-the-loop-body-not-to-its-padding.patch
-# pmdomain: sunxi: sun55i-pck600: set the controller of each domain, or
-# the error path of a power transition dereferences NULL; read each
-# domain's state at probe instead of registering every domain as on
-# -- ours, not posted
-a733-pck600-fix/pmdomain-sunxi-sun55i-pck600-set-the-controller-of-each-domain.patch
+# pmdomain: sunxi: sun55i-pck600: read each domain's state at probe
+# instead of registering every domain as on -- ours, not posted
 a733-pck600-fix/pmdomain-sunxi-sun55i-pck600-read-the-domain-state-at-probe.patch
 # A733 PCK-600 power controller node (needs a733-pck600-fix) -- ours,
 # not posted

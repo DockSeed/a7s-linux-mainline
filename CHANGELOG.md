@@ -13,6 +13,27 @@ version of the mainline kernel the recipe builds, as `uname -r` begins
 new kernel version. Pushing such a tag builds it; the text of the draft
 release is the section below with the same name.
 
+## [7.3.11-R1] - 2027-01-01
+
+Release: the recipe of 7.3.10-R2 on Linux 7.3.11.
+
+### Changed
+
+- The kernel is Linux 7.3.11 instead of 7.3.10. 7.3.11 carries
+  1f72ce5236be ("pmdomain: sunxi: pck600: Initialize pd->pck in probe") by
+  Alastair D'Silva, the same change as our
+  `pmdomain-sunxi-sun55i-pck600-set-the-controller-of-each-domain`, so that
+  patch is dropped.
+- The two patches that follow it in the same driver are exported again
+  (`a733-pck600-fix`, `a733-pck600-gpu-core`): only their index lines and one
+  context line differ. 7.3.11 changes no other file that our patches change.
+- The text of `drm-dp-end-the-crc-capture-when-the-crtc-is-off` now names
+  ae39eae1ee00 ("drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is
+  turned off"), which 7.3.11 carries: a wait that is running when the
+  display is turned off ends at once; before, it could run into a timeout
+  with a warning. This was not measured on the board; the code of the patch
+  is unchanged.
+
 ## [7.3.10-R2] - 2026-12-27
 
 Release: 7.3.10-R1 with a fix for Wi-Fi that stops under memory load, and
